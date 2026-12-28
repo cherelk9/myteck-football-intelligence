@@ -57,9 +57,10 @@ function evaluate(event:ScenarioEvent,home:Team,away:Team,homeLambda:number,away
   let probability:number|null=null,mean:number|null=null;
   const method="Elo + Poisson";
   if(event.market==="home_win"||event.market==="draw"||event.market==="away_win"){
-    const p=fixture?{home:fixture.prediction.homeWin/100,draw:fixture.prediction.draw/100,away:fixture.prediction.awayWin/100}:outcomeProbabilities(homeLambda,awayLambda,home.elo,away.elo);
-    probability=p[event.market];
-    return result(base,probability,sample,reasonBase+` Le signal combine la force Elo et la distribution de buts estimée. ${fixture?"Une prévision du calendrier existant a été réutilisée.":"Le scénario a été recalculé à partir des moyennes de buts historiques."}`,method);
+    const p: {home:number;draw:number;away:number}=fixture?{home:fixture.prediction.homeWin/100,draw:fixture.prediction.draw/100,away:fixture.prediction.awayWin/100}:outcomeProbabilities(homeLambda,awayLambda,home.elo,away.elo);
+    const key=event.market==="home_win"?"home":event.market==="away_win"?"away":"draw";
+    const outcomeProbability=p[key];
+    return result(base,outcomeProbability,sample,reasonBase+` Le signal combine la force Elo et la distribution de buts estimée. ${fixture?"Une prévision du calendrier existant a été réutilisée.":"Le scénario a été recalculé à partir des moyennes de buts historiques."}`,method);
   }
   if(event.market==="exact_score"){
     const match=(event.score||"").match(/^(\d{1,2})\s*[-:]\s*(\d{1,2})$/);
