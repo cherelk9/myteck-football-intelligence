@@ -14,7 +14,7 @@ open-matchday's disclaimer grants informational, non-commercial use and requires
 - https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md
 
 ## Other free sources
-SportScore publishes a no-key REST API for live/recent football matches, match detail, team fixtures and standings. It requires a visible “Powered by SportScore” link and documents an approximate 10,000 requests/day/IP free allowance. The current calendar connector does not yet depend on it; it is a candidate for a separately validated live-score connector:
+SportScore publishes a no-key REST API for live/recent football matches, match detail, team fixtures and standings. It requires a visible “Powered by SportScore” link and documents an approximate 10,000 requests/day/IP free allowance. The application now queries its live/recent match endpoint as a secondary source. It only displays active matches when the provider's own update timestamp is no more than 15 minutes old; stale or failed responses are discarded without breaking the fixture calendar:
 - https://sportscore.com/developers/
 - https://sportscore.com/developers/football-api/
 
