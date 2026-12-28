@@ -5,19 +5,15 @@ export const metadata: Metadata = {
   title: "Myteck Football Intelligence",
   description: "Statistiques football et analyses prédictives issues de modèles développés par Myteck.",
   applicationName: "Myteck Football Intelligence",
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Myteck Football" },
+  appleWebApp: { capable: true, statusBarStyle: "default", title: "Myteck Football" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#090d16",
+  themeColor: "#f7f8fa",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="fr">
-      <body>{children}</body>
-    </html>
-  );
+  return <html lang="fr"><body>{children}</body></html>;
 }
