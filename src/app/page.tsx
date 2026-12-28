@@ -116,6 +116,7 @@ export default function Home() {
 
   function goTo(id: string) {
     setSidebarOpen(false);
+    if (id === "laboratory") { window.location.href = "/laboratoire"; return; }
     setActiveSection(id);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -237,13 +238,13 @@ export default function Home() {
         <IntelligenceDashboard />
 
         <section className="section" id="events">
-          <div className="section-heading"><div><div className="eyebrow">COUVERTURE DU MOTEUR</div><h2>Événements analysés</h2><p>Une architecture multi-événements, du résultat aux statistiques individuelles.</p></div><a className="text-link" href="https://github.com/cherelk9/myteck-football-intelligence" target="_blank" rel="noreferrer">Voir le laboratoire <ArrowUpRight size={15}/></a></div>
+          <div className="section-heading"><div><div className="eyebrow">COUVERTURE DU MOTEUR</div><h2>Événements analysés</h2><p>Une architecture multi-événements, du résultat aux statistiques individuelles.</p></div><a className="text-link" href="/laboratoire">Ouvrir le laboratoire <ArrowUpRight size={15}/></a></div>
           <div className="event-grid">{eventGroups.map((group) => { const Icon = group.icon; return <article className="event-card" key={group.title}><div className="event-card-title"><span><Icon size={18}/></span><b>{group.title}</b><ChevronRight size={16}/></div><div className="event-pills">{group.items.map((item) => <span key={item}>{item}</span>)}</div></article>; })}</div>
         </section>
 
         <section className="section" id="laboratory">
-          <div className="section-heading"><div><div className="eyebrow">APPRENTISSAGE & QUALITÉ</div><h2>Laboratoire ML</h2><p>Les modèles ne seront publiés qu’après validation chronologique indépendante.</p></div><span className="muted-label"><Database size={14}/> Pipeline à construire</span></div>
-          <div className="laboratory-panel"><div className="lab-icon"><BrainCircuit size={22}/></div><div><b>Validation avant promotion</b><p>Découpage temporel, walk-forward, contrôle des fuites de données, calibration et suivi des performances.</p></div><span>NON CERTIFIÉ</span></div>
+          <div className="section-heading"><div><div className="eyebrow">APPRENTISSAGE & QUALITÉ</div><h2>Laboratoire ML</h2><p>Teste des scénarios personnalisés et consulte les probabilités, les limites des données et les raisons de chaque verdict.</p></div><a className="text-link" href="/laboratoire">Accéder au simulateur <ArrowUpRight size={15}/></a></div>
+          <div className="laboratory-panel"><div className="lab-icon"><BrainCircuit size={22}/></div><div><b>Simulateur événementiel</b><p>Évalue plusieurs matchs, du 1N2 au score exact et aux statistiques d’équipe. Les événements non documentés sont signalés comme indisponibles.</p></div><a className="lab-open-link" href="/laboratoire">Ouvrir <ArrowUpRight size={14}/></a></div>
         </section>
         <footer><span>© {new Date().getFullYear()} MYTECK FOOTBALL INTELLIGENCE</span><span>Des données vérifiées. Des modèles évalués. Aucune certitude artificielle.</span></footer>
       </div>
