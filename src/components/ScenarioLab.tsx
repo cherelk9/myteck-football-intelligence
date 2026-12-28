@@ -44,8 +44,7 @@ export default function ScenarioLab(){
  function addEvent(matchId:string){setMatches(old=>old.map(m=>m.id===matchId?{...m,events:[...m.events,makeEvent("total_corners")]}:m));}
  function removeEvent(matchId:string,eventId:string){setMatches(old=>old.map(m=>m.id===matchId?{...m,events:m.events.filter(e=>e.id!==eventId)}:m));}
  async function runAnalysis(){setLoading(true);setError("");setAnalysis(null);try{const payload={matches:matches.map(m=>({...m,events:m.events.map(e=>({...e}))}))};const response=await fetch("/api/football/laboratory",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const json=await response.json();if(!response.ok)throw new Error(json.message||json.error||"Analyse impossible");setAnalysis(json);setLastRun(new Date(json.generatedAt).toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"short"}));}catch(e){setError(e instanceof Error?e.message:"Impossible de joindre le moteur.");}finally{setLoading(false);}}
- return <main className="scenario-shell">
-  <header className="scenario-topbar"><Link href="/" className="scenario-back"><ArrowLeft size={16}/> Retour au tableau de bord</Link><div className="scenario-brand"><span><Activity size={18}/></span><b>MYTECK <i>FOOTBALL</i></b></div><span className="scenario-beta">LABORATOIRE · BÊTA</span></header>
+ return <><PersistentNav active="laboratory"/><main className="scenario-shell">
   <div className="scenario-content">
    <section className="scenario-hero"><div><div className="scenario-eyebrow"><BrainCircuit size={14}/> SIMULATEUR D&apos;ÉVÉNEMENTS</div><h1>Laboratoire <span>de scénarios.</span></h1><p>Construis un ou plusieurs scénarios de match. Le moteur confronte chaque événement aux données historiques et explique son niveau de probabilité.</p><div className="scenario-tags"><span><ShieldCheck size={13}/> Données historiques</span><span><WandSparkles size={13}/> Analyse événementielle</span><span><BadgeCheck size={13}/> Verdict expliqué</span></div></div><div className="scenario-hero-mark"><BrainCircuit size={54}/><small>MODEL<br/>SANDBOX</small></div></section>
    <section className="scenario-notice"><CircleAlert size={17}/><p><b>Un verdict n&apos;est pas une garantie.</b> Les probabilités actuelles sont exploratoires : le modèle Elo + Poisson n&apos;a pas encore passé une validation walk-forward indépendante. Les événements sans données suffisantes seront explicitement refusés.</p></section>
@@ -70,5 +69,5 @@ export default function ScenarioLab(){
    <section className="scenario-coverage"><div><span className="scenario-eyebrow">ÉTAT DE COUVERTURE</span><h2>Ce que le moteur sait évaluer aujourd&apos;hui</h2></div><div className="scenario-coverage-grid"><div><b>Disponible avec approximation</b><p>1N2, score exact, buts, corners de match, tirs, tirs cadrés, cartons, fautes et hors-jeu lorsque les moyennes historiques existent.</p></div><div><b>En attente de données adaptées</b><p>Corners par mi-temps, possession avancée, passes, duels, attaques dangereuses, occasions franches et statistiques individuelles des joueurs.</p></div></div></section>
    <footer className="scenario-footer">© {new Date().getFullYear()} MYTECK FOOTBALL INTELLIGENCE <span>Laboratoire expérimental · Résultats non certifiés</span></footer>
   </div>
- </main>;
+ </main></>;
 }
