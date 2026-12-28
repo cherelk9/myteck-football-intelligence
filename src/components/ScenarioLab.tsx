@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Activity, ArrowLeft, BadgeCheck, BrainCircuit, CircleAlert, CircleCheck, CircleX, Plus, RefreshCw, ShieldCheck, Trash2, WandSparkles } from "lucide-react";
 
 type Market="home_win"|"draw"|"away_win"|"exact_score"|"over_goals"|"total_corners"|"home_corners"|"away_corners"|"first_half_corners"|"total_shots"|"home_shots"|"away_shots"|"shots_on_target"|"total_cards"|"total_fouls"|"total_offsides"|"possession"|"passes"|"player_scorer"|"player_shots"|"clear_chances"|"dangerous_attacks"|"duels";
@@ -37,7 +37,6 @@ export default function ScenarioLab(){
  const [error,setError]=useState("");
  const [lastRun,setLastRun]=useState("");
  useEffect(()=>{let live=true;fetch("/api/football/intelligence",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(live&&data?.teams)setTeamNames(data.teams.map((t:{name:string})=>t.name));}).catch(()=>{});return()=>{live=false;};},[]);
- const supportedCount=useMemo(()=>matches.reduce((n,m)=>n+m.events.filter(e=>market(e.market).kind!=="unsupported"&&e.market!=="first_half_corners").length,0),[matches]);
  function updateMatch(matchId:string,patch:Partial<MatchDraft>){setMatches(old=>old.map(m=>m.id===matchId?{...m,...patch}:m));}
  function updateEvent(matchId:string,eventId:string,patch:Partial<EventDraft>){setMatches(old=>old.map(m=>m.id!==matchId?m:{...m,events:m.events.map(e=>e.id===eventId?{...e,...patch}:e)}));}
  function addEvent(matchId:string){setMatches(old=>old.map(m=>m.id===matchId?{...m,events:[...m.events,makeEvent("total_corners")]}:m));}
