@@ -101,3 +101,55 @@ footer{display:flex;justify-content:space-between;gap:10px;margin-top:40px;paddi
 .feed-disclaimer{display:flex;align-items:flex-start;gap:6px;margin:11px 0 0;color:#8b968e;font-size:8px;line-height:1.5}.feed-disclaimer svg{flex:0 0 auto}
 @keyframes feedSpin{to{transform:rotate(360deg)}}.spin{animation:feedSpin .9s linear infinite}
 @media(max-width:600px){.match-feed-panel{padding:13px}.match-feed-head h3{font-size:15px}.fixture-row{grid-template-columns:1fr}.fixture-kickoff{justify-self:start}.feed-status-row{flex-wrap:wrap}.feed-status-row small{width:100%;margin-left:14px}.feed-notify{align-items:flex-start}.feed-notify small{max-width:190px}}
+
+/* Navigation restored to the original flat Myteck Sport treatment */
+.sports-sidebar{
+  border-radius:0!important;
+  box-shadow:20px 0 55px rgba(20,32,48,.14)!important;
+  background:rgba(255,255,255,.97)!important;
+  backdrop-filter:blur(16px)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+}
+.sidebar-drawer-head,.sidebar-install-card,.sidebar-push-action{border-radius:0!important}
+.sidebar-link,
+.sidebar-link.compact{
+  border-radius:8px!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-left:0!important;
+  outline:0!important;
+  transform:none!important;
+}
+.sidebar-link.selected,
+.sidebar-link:hover{
+  box-shadow:none!important;
+  border-left:0!important;
+  background:var(--accent-soft)!important;
+  color:var(--accent)!important;
+}
+.sidebar-link.selected:before,
+.sidebar-link.selected:after{display:none!important;content:none!important}
+.drawer-icon{border-radius:8px!important}
+.sidebar-logo,.sidebar-action-icon,.sidebar-close{border-radius:9px!important}
+.sidebar-scrim{border-radius:0!important}
+@media(max-width:700px){
+  .sports-sidebar{width:min(340px,90vw)!important;border-radius:0!important}
+  .sidebar-link,.sidebar-link.compact{border-radius:7px!important}
+}
+
+/* Natural football loading motion: player and ball travel in the same direction */
+.runner{animation:playerRun 1.05s ease-in-out infinite}
+.chase-ball{
+  left:64px!important;
+  top:35px!important;
+  animation:ballRoll 1.05s ease-in-out infinite!important;
+}
+@keyframes playerRun{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(18px)}
+}
+@keyframes ballRoll{
+  0%,100%{transform:translateX(0) rotate(0)}
+  50%{transform:translateX(18px) rotate(180deg)}
+}
+
