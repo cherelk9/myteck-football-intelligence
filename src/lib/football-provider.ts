@@ -28,7 +28,8 @@ function parse(csv:string,source:LeagueSource,now:number):ProviderFixture[]{cons
 async function fetchLeague(source:LeagueSource,now:number):Promise<ProviderFixture[]>{const response=await fetch(`${BASE}/${source.folder}/fixtures_${SEASON}.csv`,{headers:{"User-Agent":"Myteck-Football-Intelligence/1.0"},next:{revalidate:1800},signal:AbortSignal.timeout(9000)});if(!response.ok)throw new Error("SOURCE_HTTP_"+response.status);return parse(await response.text(),source,now);}
 export async function getUpcomingFixtures(force=false):Promise<{fixtures:ProviderFixture[];cached:boolean;remaining:string|null;provider:string;successfulSources:number;totalSources:number}>{const now=Date.now(),cached=cacheHost.__myteckOpenFixtures;if(!force&&cached&&cached.expiresAt>now)return{fixtures:cached.data,cached:true,remaining:null,provider:"open-matchday",successfulSources:cached.successfulSources,totalSources:SOURCES.length};const collected:ProviderFixture[]=[];let cursor=0,successfulSources=0;const worker=async()=>{while(cursor<SOURCES.length){const source=SOURCES[cursor++];try{collected.push(...await fetchLeague(source,now));successfulSources++;}catch{/* tolerate partial provider outages */}}};await Promise.all(Array.from({length:6},()=>worker()));if(!successfulSources)throw new Error("ALL_FOOTBALL_SOURCES_UNAVAILABLE");const unique=new Map<string,ProviderFixture>();for(const f of collected){const key=`${f.kickoff.slice(0,10)}|${f.home.name.toLowerCase()}|${f.away.name.toLowerCase()}`;if(!unique.has(key))unique.set(key,f);}const fixtures=[...unique.values()].sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff));cacheHost.__myteckOpenFixtures={expiresAt:now+TTL,data:fixtures,successfulSources};return{fixtures,cached:false,remaining:null,provider:"open-matchday",successfulSources,totalSources:SOURCES.length};}
 
-type SportScoreMatch={home?:string;away?:string;home_logo?:string;away_logo?:string;home_score?:string|number;away_score?:string|number;status?:string;status_text?:string;time?:string;competition?:string;url?:string};
+type SportScoreTeam=string|{name?:string;display_name?:string;logo?:string;id?:number|string};
+type SportScoreMatch={id?:string|number;match_id?:string|number;home?:SportScoreTeam;away?:SportScoreTeam;home_name?:string;away_name?:string;home_logo?:string;away_logo?:string;home_score?:string|number;away_score?:string|number;home_score_text?:string;away_score_text?:string;status?:string;status_text?:string;status_detail?:string;time?:string;date?:string;kickoff?:string;kickoff_utc?:string;competition?:string|{name?:string};league_name?:string};
 type SportScorePayload={updated?:string;matches?:SportScoreMatch[]};
 type LiveCache={expiresAt:number;data:ProviderFixture[]};
 const liveCacheHost=globalThis as typeof globalThis&{__myteckSportScoreLive?:LiveCache};
@@ -44,18 +45,23 @@ export async function getLiveMatches(force=false):Promise<ProviderFixture[]>{
  const payload=await response.json() as SportScorePayload;
  const updated=payload.updated?Date.parse(payload.updated):NaN;
  if(!Number.isFinite(updated)||now-updated>15*60*1000||updated>now+2*60*1000)throw new Error("SPORTSCORE_STALE_DATA");
+ const nameOf=(value:SportScoreTeam|undefined,fallback?:string)=>typeof value==="string"?value:value?.name||value?.display_name||fallback||"";
+ const scoreOf=(value:string|number|undefined,text?:string)=>{if(value!==undefined&&value!==null&&String(value)!=="")return Number(value);const parsed=Number((text||"").match(/\d+/)?.[0]);return Number.isFinite(parsed)?parsed:null;};
  const live=(payload.matches||[]).flatMap((match):ProviderFixture[]=>{
-  const status=(match.status||"").toLowerCase(),label=(match.status_text||"").toLowerCase();
+  const status=(match.status||"").toLowerCase(),label=(match.status_text||match.status_detail||"").toLowerCase();
   const active=/live|in.?play|ongoing|half|1st|2nd|extra|penalt/.test(status+" "+label);
-  const finished=/finish|full.?time|ended|after.?penalt/.test(status+" "+label);
-  const kickoff=match.time;
-  if(!active||finished||!kickoff||!match.home||!match.away)return[];
+  const finished=/finish|full.?time|ended|after.?penalt|cancel/.test(status+" "+label);
+  const kickoff=match.kickoff_utc||match.kickoff||match.date||match.time;
+  const home=nameOf(match.home,match.home_name),away=nameOf(match.away,match.away_name);
+  if(!active||finished||!kickoff||!home||!away)return[];
   const timestamp=Date.parse(kickoff);
   if(!Number.isFinite(timestamp)||timestamp<now-4*60*60*1000||timestamp>now+2*60*60*1000)return[];
-  const id=stableId("sportscore|"+kickoff+"|"+match.home+"|"+match.away);
-  const homeScore=match.home_score===undefined?null:Number(match.home_score);
-  const awayScore=match.away_score===undefined?null:Number(match.away_score);
-  return[{id,kickoff,timeKnown:true,status:match.status_text||match.status||"En direct",league:match.competition||"Football",country:"",home:{id:0,name:match.home,logo:match.home_logo||null},away:{id:0,name:match.away,logo:match.away_logo||null},goals:{home:Number.isFinite(homeScore)?homeScore:null,away:Number.isFinite(awayScore)?awayScore:null}}];
+  const id=stableId("sportscore|"+(match.id||match.match_id||kickoff)+"|"+home+"|"+away);
+  const hs=scoreOf(match.home_score,match.home_score_text),as=scoreOf(match.away_score,match.away_score_text);
+  const comp=typeof match.competition==="string"?match.competition:match.competition?.name;
+  const homeLogo=typeof match.home==="object"?match.home.logo:match.home_logo;
+  const awayLogo=typeof match.away==="object"?match.away.logo:match.away_logo;
+  return[{id,kickoff,timeKnown:true,status:match.status_text||match.status_detail||match.status||"En direct",league:comp||match.league_name||"Football",country:"",home:{id:0,name:home,logo:homeLogo||match.home_logo||null},away:{id:0,name:away,logo:awayLogo||match.away_logo||null},goals:{home:hs,away:as}}];
  });
  liveCacheHost.__myteckSportScoreLive={expiresAt:now+60*1000,data:live};
  return live;
