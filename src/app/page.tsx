@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import FootballLab from "@/components/FootballLab";
 import FootballLoader from "@/components/FootballLoader";
 import PwaInstall from "@/components/PwaInstall";
+import MatchFeed from "@/components/MatchFeed";
 import {
   Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, CalendarDays,
   Check, ChevronRight, CircleDot, Database, Flag, Goal, Menu,
@@ -94,6 +95,18 @@ export default function Home() {
   useEffect(() => {
     try { localStorage.setItem(STORE, JSON.stringify(notifications)); } catch { /* Keep in-memory state. */ }
   }, [notifications]);
+
+  useEffect(() => {
+    const onAppNotice = (event: Event) => {
+      const detail = (event as CustomEvent<Notice>).detail;
+      if (!detail?.id || !detail.title) return;
+      setNotifications((previous) => previous.some((item) => item.id === detail.id) ? previous : [{ ...detail, read: false }, ...previous].slice(0, 60));
+      setToast({ ...detail, read: false });
+      if (soundEnabled) playNoticeSound();
+    };
+    window.addEventListener("myteck:notification", onAppNotice);
+    return () => window.removeEventListener("myteck:notification", onAppNotice);
+  }, [soundEnabled]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -238,6 +251,7 @@ export default function Home() {
             <Metric label="Modèles certifiés" value="0" detail="Aucun modèle promu" icon={BrainCircuit}/>
             <Metric label="Événements suivis" value="6 familles" detail="Catalogue initial défini" icon={Activity}/>
           </div>
+          <MatchFeed />
         </section>
 
         <section className="section" id="events">
