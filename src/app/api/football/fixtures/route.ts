@@ -1,15 +1,24 @@
 import { NextResponse } from "next/server";
-import { getUpcomingFixtures } from "@/lib/football-provider";
+import { getLiveMatches, getUpcomingFixtures } from "@/lib/football-provider";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const data = await getUpcomingFixtures();
+    const [calendarResult, liveResult] = await Promise.allSettled([
+      getUpcomingFixtures(),
+      getLiveMatches(),
+    ]);
+    if (calendarResult.status === "rejected") throw calendarResult.reason;
+    const data = calendarResult.value;
+    const liveMatches = liveResult.status === "fulfilled" ? liveResult.value : [];
     return NextResponse.json({
       ok: true,
       ...data,
+      liveMatches,
+      liveProvider: "SportScore",
+      liveFeedStatus: liveResult.status === "fulfilled" ? "available" : "temporarily_unavailable_or_stale",
       generatedAt: new Date().toISOString(),
       modelStatus: "WAITING_FOR_VERIFIED_HISTORICAL_FEATURES",
     });
@@ -20,6 +29,7 @@ export async function GET() {
       code,
       message: "Les sources gratuites de calendrier sont temporairement indisponibles. Le cache local reste conservé.",
       fixtures: [],
+      liveMatches: [],
       provider: "open-matchday",
     }, { status: 502 });
   }
