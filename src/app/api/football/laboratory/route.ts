@@ -21,7 +21,7 @@ const normalize = (value:string) => value.normalize("NFD").replace(/[\u0300-\u03
 function findTeam(teams:Team[], query:string) {
   const q=normalize(query);
   if(!q) return undefined;
-  const ranked=teams.map(t=>({team:t,key:normalize(t.name),score:0})).map(x=>({...x,score:x.key===q?3:x.key.includes(q)||q.includes(x.key)?2:0}));
+  const ranked=teams.filter(t=>t.played>0).map(t=>({team:t,key:normalize(t.name),score:0})).map(x=>({...x,score:x.key===q?3:x.key.includes(q)||q.includes(x.key)?2:0}));
   return ranked.filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.team.played-a.team.played)[0]?.team;
 }
 const factorial=(n:number)=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f;};
