@@ -56,6 +56,4 @@ pytest
 
 ## Current status
 
-This repository currently contains the engineering foundation and event taxonomy. No model is yet certified for production, no live predictions are claimed, and no external provider credentials are stored here.
-
-The Render project has been created, but a dedicated application service and live health URL have not yet been provisioned. See [Render monitoring](docs/RENDER_MONITORING.md), [DATA_GOVERNANCE.md](DATA_GOVERNANCE.md), and [docs/ROADMAP.md](docs/ROADMAP.md).
+The public app now has an automatic first-pass pipeline for 18 configured competitions: match calendars, season results, team form and statistics, Elo + Poisson estimates, five ticket groups, and real bookmaker prices where the upstream odds CSV exists. The baseline is not CatBoost, has not passed certified walk-forward validation, and must not be described as a reliable betting model. Cameroon and the full upstream competition catalogue are not yet covered. Closed-app push notifications are not yet configured. The Render Free service is deployed at https://myteck-football-intelligence.onrender.com. See [API data pipeline](docs/API_DATA_PIPELINE.md), [DATA_GOVERNANCE.md](DATA_GOVERNANCE.md), and [docs/ROADMAP.md](docs/ROADMAP.md).
