@@ -27,11 +27,11 @@ function poisson(k:number,l:number){let f=1;for(let i=2;i<=k;i++)f*=i;return Mat
 function probabilities(h:number,a:number){let home=0,draw=0,away=0,over=0,btts=0;for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const p=poisson(i,h)*poisson(j,a);if(i>j)home+=p;else if(i===j)draw+=p;else away+=p;if(i+j>=3)over+=p;if(i>0&&j>0)btts+=p;}const total=home+draw+away||1;return{home:home/total,draw:draw/total,away:away/total,over,btts};}
 async function fetchSource(s:Source){const [results,fixtures,odds]=await Promise.all([
 fetch(`${BASE}/${s.folder}/results_${SEASON}.csv`,{next:{revalidate:21600},signal:AbortSignal.timeout(9000)}),
-fetch(`${BASE}/${s.folder}/fixtures_${SEASON}.csv`,{next:{revalidate:21600},signal:AbortSignal.timeout(9000)}),
+fetch(`${BASE}/${s.folder}/fixtures_${SEASON}.csv`,{next:{revalidate:21600},signal:AbortSignal.timeout(9000)}).catch(()=>null),
 fetch(`${BASE}/${s.folder}/odds_fixtures_${SEASON}.csv`,{next:{revalidate:21600},signal:AbortSignal.timeout(9000)}).catch(()=>null)]);
 if(!results.ok)throw new Error("RESULTS_"+results.status);
 const played=csv(await results.text()).filter(r=>r.date&&r.home&&r.away&&r.ft_home!==""&&r.ft_away!=="");
-const upcoming=fixtures.ok?csv(await fixtures.text()):[];
+const upcoming=fixtures&&fixtures.ok?csv(await fixtures.text()):[];
 const oddsRows=odds&&odds.ok?csv(await odds.text()):[];
 return{s,played,upcoming,oddsRows};}
 async function build(){
