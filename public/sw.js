@@ -1,6 +1,6 @@
-const CACHE = "myteck-football-shell-v3";
-const STATIC_CACHE = "myteck-football-static-v2";
-const CORE = ["/", "/manifest.webmanifest", "/icon-192.svg", "/icon-512.svg"];
+const CACHE = "myteck-football-shell-v4";
+const STATIC_CACHE = "myteck-football-static-v3";
+const CORE = ["/", "/manifest.webmanifest", "/icon-192.svg", "/icon-512.svg", "/icon-180.png", "/icon-192.png", "/icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
   self.skipWaiting();
