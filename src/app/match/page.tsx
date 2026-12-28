@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { ArrowLeft, CalendarDays, ChartNoAxesCombined, ShieldCheck, Target, TrendingUp } from "lucide-react";
+import { getIntelligenceData } from "@/lib/football-intelligence";
+import "./match.css";
+
+type Team={name:string;league:string;country:string;played:number;wins:number;draws:number;losses:number;goalsFor:number;goalsAgainst:number;form:string;avgCorners:number|null;avgShots:number|null;avgShotsOnTarget:number|null;avgCards:number|null;avgFouls:number|null;avgOffsides:number|null;avgPossession:number|null;avgPasses:number|null;avgSaves:number|null;avgBlockedShots:number|null;cornersSamples:number;shotsSamples:number;shotsOnTargetSamples:number;cardsSamples:number;foulsSamples:number;offsidesSamples:number;possessionSamples:number;passesSamples:number;elo:number};
+type Fixture={id:string;date:string;time:string;home:string;away:string;league:string;country:string;odds:{home:number|null;draw:number|null;away:number|null;over25:number|null;btts:number|null;books:number;updatedAt:string|null};prediction:{homeWin:number;draw:number;awayWin:number;over25:number;btts:number;expectedGoalsHome:number;expectedGoalsAway:number;method:string;sampleMatches:number}};
+const norm=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const poisson=(k:number,l:number)=>{let f=1;for(let i=2;i<=k;i++)f*=i;return Math.exp(-l)*Math.pow(l,k)/f;};
+function averages(t:Team){return [
+ ["Buts marqués / match",t.played?Number((t.goalsFor/t.played).toFixed(2)):null,""],
+ ["Buts encaissés / match",t.played?Number((t.goalsAgainst/t.played).toFixed(2)):null,""],
+ ["Corners / match",t.avgCorners,t.cornersSamples+" matchs observés"],
+ ["Tirs / match",t.avgShots,t.shotsSamples+" matchs observés"],
+ ["Tirs cadrés / match",t.avgShotsOnTarget,t.shotsOnTargetSamples+" matchs observés"],
+ ["Cartons / match",t.avgCards,t.cardsSamples+" matchs observés"],
+ ["Fautes / match",t.avgFouls,t.foulsSamples+" matchs observés"],
+ ["Hors-jeu / match",t.avgOffsides,t.offsidesSamples+" matchs observés"],
+ ["Possession moyenne",t.avgPossession===null?null:t.avgPossession+" %",t.possessionSamples+" matchs observés"],
+ ["Passes / match",t.avgPasses,null],
+ ["Arrêts / match",t.avgSaves,null],
+ ["Tirs bloqués / match",t.avgBlockedShots,null]
+] as [string,string|number|null,string|null][];}
+function TeamPanel({team,side}:{team:Team;side:string}){
+ return <section className="match-team-panel"><div className="match-team-head"><span>{side==="home"?"DOMICILE":"EXTÉRIEUR"}</span><h2>{team.name}</h2><small>{team.league} · {team.country}</small></div><div className="match-team-summary"><div><b>{team.played}</b><small>Matchs</small></div><div><b>{team.wins}-{team.draws}-{team.losses}</b><small>V-N-D</small></div><div><b>{team.goalsFor}:{team.goalsAgainst}</b><small>Buts</small></div><div><b>{team.elo}</b><small>Elo</small></div></div><div className="match-form"><span>Forme récente</span><strong>{team.form||"Non disponible"}</strong></div><div className="match-stat-grid">{averages(team).map(([label,value,sample])=><div className="match-stat" key={label}><small>{label}</small><b>{value===null?"—":value}</b>{sample&&<i>{sample}</i>}</div>)}</div></section>;
+}
+export default async function MatchPage({searchParams}:{searchParams:Promise<{fixture?:string;home?:string;away?:string;market?:string}>}){
+ const params=await searchParams;const data=await getIntelligenceData() as {teams:Team[];fixtures:Fixture[];model:{name:string;validation:string}};
+ const fixture=params.fixture?data.fixtures.find(f=>f.id===params.fixture):data.fixtures.find(f=>norm(f.home)===norm(params.home||"")&&norm(f.away)===norm(params.away||""));
+ const homeName=fixture?.home||params.home||"";const awayName=fixture?.away||params.away||"";
+ const home=data.teams.find(t=>norm(t.name)===norm(homeName));const away=data.teams.find(t=>norm(t.name)===norm(awayName));
+ const activeMarket=params.market||"";
+ if(!fixture||!home||!away)return <main className="match-page"><Link className="match-back" href="/"><ArrowLeft size={16}/> Retour aux matchs</Link><section className="match-not-found"><h1>Analyse non disponible</h1><p>Cette rencontre n’a pas de correspondance exploitable dans le calendrier et l’historique actuellement connectés. Aucun pronostic ne sera inventé.</p><Link href="/">Revenir au tableau de bord</Link></section></main>;
+ const lambdaHome=fixture.prediction.expectedGoalsHome,lambdaAway=fixture.prediction.expectedGoalsAway;
+ const exact=Array.from({length:6},(_,h)=>Array.from({length:6},(_,a)=>({score:h+" – "+a,p:poisson(h,lambdaHome)*poisson(a,lambdaAway)}))).flat().sort((a,b)=>b.p-a.p).slice(0,5);
+ const metricRows=[["Corners",home.avgCorners,away.avgCorners,home.cornersSamples,away.cornersSamples],["Tirs",home.avgShots,away.avgShots,home.shotsSamples,away.shotsSamples],["Tirs cadrés",home.avgShotsOnTarget,away.avgShotsOnTarget,home.shotsOnTargetSamples,away.shotsOnTargetSamples],["Cartons agrégés",home.avgCards,away.avgCards,home.cardsSamples,away.cardsSamples],["Fautes",home.avgFouls,away.avgFouls,home.foulsSamples,away.foulsSamples],["Hors-jeu",home.avgOffsides,away.avgOffsides,home.offsidesSamples,away.offsidesSamples]];
+ return <main className="match-page"><header className="match-top"><Link className="match-back" href="/"><ArrowLeft size={16}/> Tous les matchs</Link><span>MYTECK · DOSSIER MATCH</span></header>
+ <section className="match-hero"><div className="match-league-label">{fixture.country} · {fixture.league}</div><div className="match-versus"><div><span className="match-team-initial">{home.name.slice(0,1)}</span><h1>{home.name}</h1><small>DOMICILE</small></div><b>VS</b><div><span className="match-team-initial">{away.name.slice(0,1)}</span><h1>{away.name}</h1><small>EXTÉRIEUR</small></div></div><div className="match-date"><CalendarDays size={14}/>{new Date(fixture.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})} {fixture.time}</div><div className="match-model-label"><ShieldCheck size={14}/> Analyse par {data.model.name}</div></section>
+ <section className="match-analysis-block"><div className="match-block-title"><div><span>01 · PRÉDICTIONS DU MODÈLE</span><h2>Scénarios de résultat</h2></div><small>{fixture.prediction.method}</small></div><div className="match-outcomes"><div><small>1 · {home.name}</small><b>{fixture.prediction.homeWin.toFixed(1)}%</b></div><div><small>N · Match nul</small><b>{fixture.prediction.draw.toFixed(1)}%</b></div><div><small>2 · {away.name}</small><b>{fixture.prediction.awayWin.toFixed(1)}%</b></div></div><div className="match-probability-bar"><i style={{width:fixture.prediction.homeWin+"%"}}/><i style={{width:fixture.prediction.draw+"%"}}/><i style={{width:fixture.prediction.awayWin+"%"}}/></div><div className="match-secondary-preds"><div><small>Plus de 2,5 buts</small><b>{fixture.prediction.over25.toFixed(1)}%</b></div><div><small>Les deux équipes marquent</small><b>{fixture.prediction.btts.toFixed(1)}%</b></div><div><small>Buts attendus</small><b>{lambdaHome.toFixed(2)} – {lambdaAway.toFixed(2)}</b></div></div></section>
+ <section className="match-analysis-block"><div className="match-block-title"><div><span>02 · DISTRIBUTION DES SCORES</span><h2>Scores exacts les plus probables</h2></div><small>Poisson · indicatif</small></div><div className="match-score-list">{exact.map(x=><div key={x.score}><b>{x.score}</b><span><i style={{width:Math.max(3,x.p*100)+"%"}}/></span><strong>{(x.p*100).toFixed(2)}%</strong></div>)}</div></section>
+ <section className="match-analysis-block"><div className="match-block-title"><div><span>03 · STATISTIQUES COMPARÉES</span><h2>Indicateurs historiques des équipes</h2></div><small>Par match · valeurs observées</small></div><div className="match-comparison"><div className="match-comparison-head"><b>{home.name}</b><span>Indicateur</span><b>{away.name}</b></div>{metricRows.map(([label,h,a,hs,as])=><div className="match-comparison-row" key={label}><strong>{h===null?"—":h}</strong><span>{label}<small>{hs} / {as} observations</small></span><strong>{a===null?"—":a}</strong></div>)}</div></section>
+ <section className="match-teams-grid"><TeamPanel team={home} side="home"/><TeamPanel team={away} side="away"/></section>
+ <section className="match-odds-note"><TrendingUp size={16}/><div><b>Cotes de marché</b><p>{fixture.odds.books>0? "Source disponible pour "+fixture.odds.books+" bookmaker(s). Les cotes ne sont affichées que lorsqu’elles sont réellement fournies.":"Aucune cote bookmaker fiable n’est fournie pour ce match."}</p></div></section>
+ <p className="match-disclaimer"><ShieldCheck size={14}/> Échantillon : {fixture.prediction.sampleMatches} matchs cumulés pour les deux équipes. {data.model.validation} Les scores exacts et probabilités sont indicatifs, non certifiés et ne constituent pas une garantie. Les champs sans observations restent affichés « — ».</p>
+ {activeMarket&&<Link className="match-market-return" href={`/evenements?market=${activeMarket}`}>Retour au marché sélectionné</Link>}
+ </main>;
+}
