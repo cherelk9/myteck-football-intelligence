@@ -5,7 +5,7 @@ import {
   Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, CalendarDays,
   Check, ChevronRight, CircleDot, Cloud, Database, Flag, Goal, Menu,
   ShieldCheck, Sparkles, Target, Trophy, Waves, X, Trash2, CheckCheck,
-  Settings, Gauge, CircleHelp, Radio, ChartNoAxesCombined
+  Gauge, ChartNoAxesCombined
 } from "lucide-react";
 
 type NoticeKind = "goal" | "live" | "analysis" | "prediction" | "result" | "system";
