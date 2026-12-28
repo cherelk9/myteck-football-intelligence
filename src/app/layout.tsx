@@ -5,13 +5,18 @@ export const metadata: Metadata = {
   title: "Myteck Football Intelligence",
   description: "Statistiques football et analyses prédictives issues de modèles développés par Myteck.",
   applicationName: "Myteck Football Intelligence",
-  manifest: "/manifest.webmanifest",\n  icons: { icon: [{ url: "/icon-192.svg", type: "image/svg+xml" }], apple: [{ url: "/icon-192.svg", type: "image/svg+xml" }] },\n  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Myteck Football" },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [{ url: "/icon-192.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon-192.svg", type: "image/svg+xml" }]
+  },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Myteck Football" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f8fa",
+  themeColor: "#176b52",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
