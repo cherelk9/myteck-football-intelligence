@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
-import {BrainCircuit,Database,Save,Trash2,Wifi,WifiOff} from "lucide-react";
+import {BrainCircuit,Database,Save,Trash2} from "lucide-react";
 import {predictMatch,type MatchInputs} from "@/lib/models";
 import {clearAnalyses,listAnalyses,saveAnalysis,type SavedAnalysis} from "@/lib/local-db";
 const initial:MatchInputs={home:"Équipe domicile",away:"Équipe extérieure",homeElo:1500,awayElo:1500,homeScored:1.45,homeConceded:1.1,awayScored:1.2,awayConceded:1.25};
