@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleAlert } from "lucide-react";
+import PersistentNav from "@/components/PersistentNav";
+import { ArrowUpRight, CheckCircle2, CircleAlert } from "lucide-react";
 import { getIntelligenceData } from "@/lib/football-intelligence";
 import "./events.css";
 
