@@ -1,0 +1,14 @@
+{
+ "id":"/",
+ "name":"Myteck Football Intelligence",
+ "short_name":"Myteck Football",
+ "description":"Centre d’analyse football et modèles statistiques Myteck.",
+ "lang":"fr-CM",
+ "start_url":"/",
+ "scope":"/",
+ "display":"standalone",
+ "orientation":"portrait",
+ "background_color":"#f7faf8",
+ "theme_color":"#176b52",
+ "categories":["sports","utilities"]
+}
