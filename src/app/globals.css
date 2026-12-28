@@ -233,3 +233,23 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(39,132,91,.28);outli
 @keyframes loaderFade{from{opacity:0}to{opacity:1}}
 @media(max-width:700px){.brand-wordmark strong{font-size:12px}.brand-wordmark b{font-size:9px}.brand-wordmark small{font-size:6px}.pwa-install-button{width:34px;padding:0}.pwa-install-button span{display:none}.model-input-grid{grid-template-columns:1fr}.model-intro{align-items:flex-start;flex-wrap:wrap}.model-state{margin-left:51px}.probability-grid{gap:5px}.probability-grid>div{padding:10px 7px}.probability-grid small{font-size:8px}.probability-grid strong{font-size:18px}.event-estimates{grid-template-columns:repeat(2,minmax(0,1fr))}.model-results{padding:13px}.model-results-head h3{font-size:13px}.saved-analysis{align-items:flex-start}.saved-analysis strong{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.football-loader,.runner,.runner b,.runner em,.runner:after,.chase-ball{animation:none!important}}
+
+/* Live fixtures and feed status */
+.match-feed-panel{margin-top:16px;padding:17px;border:1px solid rgba(255,255,255,.95);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(244,250,246,.8));box-shadow:var(--glass-shadow),inset 0 1px 0 #fff;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.match-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.match-feed-head h3{margin:5px 0 3px;color:#1c3426;font:850 17px Manrope,sans-serif;letter-spacing:-.03em}.match-feed-head p{margin:0;color:#849188;font-size:9px;line-height:1.5}
+.feed-refresh{display:flex;align-items:center;gap:6px;padding:9px 11px;border:1px solid #dcebe1;border-radius:10px;background:#f4faf6;color:#176b52;font-size:9px;font-weight:800;white-space:nowrap}.feed-refresh:disabled{opacity:.55}
+.feed-status-row{display:flex;align-items:center;gap:7px;margin:13px 0;padding:8px 10px;border-radius:9px;background:#f5f8f5;color:#6e7d72;font-size:9px}.feed-status-row small{margin-left:auto;color:#8b988e;font-size:8px}
+.feed-dot{width:7px;height:7px;border-radius:50%;background:#c7a45f}.feed-dot.online{background:#36a56a;box-shadow:0 0 0 3px #36a56a20}
+.feed-warning{margin:10px 0;padding:10px 12px;border:1px solid #f0dfc1;border-radius:10px;background:#fffaf1;color:#936d32;font-size:9px;line-height:1.6}
+.fixture-list{display:grid;gap:8px}.fixture-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:12px;border:1px solid #e8eee9;border-radius:13px;background:rgba(255,255,255,.7)}
+.fixture-league{grid-column:1/-1;color:#829087;font-size:8px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.fixture-teams{display:grid;gap:6px}.fixture-teams span{display:flex;align-items:center;gap:7px;color:#293d30;font-size:10px;font-weight:750}.fixture-teams img{width:18px;height:18px;object-fit:contain}.fixture-teams i{color:#a0aaa2;font-size:8px;font-style:normal}
+.fixture-kickoff{display:flex;align-items:center;gap:5px;align-self:center;color:#64796a;font-size:9px;white-space:nowrap}
+.fixture-model-wait{grid-column:1/-1;color:#9a845e;font-size:8px}
+.feed-empty{padding:20px 8px;text-align:center;color:#849188;font-size:10px}
+.feed-notify{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding:11px;border:1px solid #e4eee7;border-radius:12px;background:#f8fbf8}
+.feed-notify>div{display:flex;align-items:center;gap:9px;color:#176b52}.feed-notify span{display:grid;gap:4px}.feed-notify b{color:#34483a;font-size:9px}.feed-notify small{max-width:300px;color:#829087;font-size:8px;line-height:1.5}
+.feed-notify button{padding:8px 12px;border:0;border-radius:9px;background:#176b52;color:#fff;font-size:9px;font-weight:800;white-space:nowrap}.feed-notify button:disabled{background:#e7f3eb;color:#357b56}
+.feed-disclaimer{display:flex;align-items:flex-start;gap:6px;margin:11px 0 0;color:#8b968e;font-size:8px;line-height:1.5}.feed-disclaimer svg{flex:0 0 auto}
+@keyframes feedSpin{to{transform:rotate(360deg)}}.spin{animation:feedSpin .9s linear infinite}
+@media(max-width:600px){.match-feed-panel{padding:13px}.match-feed-head h3{font-size:15px}.fixture-row{grid-template-columns:1fr}.fixture-kickoff{justify-self:start}.feed-status-row{flex-wrap:wrap}.feed-status-row small{width:100%;margin-left:14px}.feed-notify{align-items:flex-start}.feed-notify small{max-width:190px}}
