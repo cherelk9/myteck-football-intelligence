@@ -65,5 +65,5 @@ export default async function MatchPage({searchParams}:{searchParams:Promise<{fi
  <section className="match-odds-note"><TrendingUp size={16}/><div><b>Cotes de marché</b><p>{fixture.odds.books>0? "Source disponible pour "+fixture.odds.books+" bookmaker(s). Les cotes ne sont affichées que lorsqu’elles sont réellement fournies.":"Aucune cote bookmaker fiable n’est fournie pour ce match."}</p></div></section>
  <p className="match-disclaimer"><ShieldCheck size={14}/> Échantillon : {fixture.prediction.sampleMatches} matchs cumulés pour les deux équipes. {data.model.validation} Les scores exacts et probabilités sont indicatifs, non certifiés et ne constituent pas une garantie. Les champs sans observations restent affichés « — ».</p>
  {activeMarket&&<Link className="match-market-return" href={`/evenements?market=${activeMarket}`}>Retour au marché sélectionné</Link>}
- </main>;
+ </main></>;
 }
