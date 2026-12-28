@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import PersistentNav from "@/components/PersistentNav";
 import { BadgeCheck, BrainCircuit, CircleAlert, CircleCheck, CircleX, Plus, RefreshCw, ShieldCheck, Trash2, WandSparkles } from "lucide-react";
 
