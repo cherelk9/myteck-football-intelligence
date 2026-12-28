@@ -269,3 +269,5 @@ html,body{max-width:100%;overflow-x:clip}
 @media(max-width:760px){.ticket-grid{grid-template-columns:1fr}.prediction-row{grid-template-columns:1fr;gap:10px}.prediction-prob{justify-content:flex-start;gap:24px}.prediction-extra{display:flex;flex-wrap:wrap;gap:12px}.stats-table-title{align-items:flex-start;flex-direction:column}}
 
 .ticket-copy{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #dcebe1;border-radius:8px;background:#f6faf7;color:#176b4a;font-size:10px;font-weight:750;white-space:nowrap}
+
+.event-card-title-link{text-decoration:none;color:inherit}.event-card-title-link:hover{color:var(--accent)}.event-pill{display:inline-flex;align-items:center;padding:6px 8px;border:1px solid #edf1ee;border-radius:7px;background:#f7f9f7;color:#69766d;font-size:9px;text-decoration:none;transition:background .16s,border-color .16s,color .16s}.event-pill:hover{border-color:#c9e2d2;background:#edf7f1;color:#176b52}
