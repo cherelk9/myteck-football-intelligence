@@ -72,7 +72,7 @@ export default function Home() {
           </section>
 
           <section className="section-block" id="statistics">
-            <div className="section-heading"><div><div className="eyebrow">CENTRE DE CONTRÔLE</div><h2>Vue d'ensemble</h2></div><span className="muted-label"><CalendarDays size={15}/> Phase de fondation</span></div>
+            <div className="section-heading"><div><div className="eyebrow">CENTRE DE CONTRÔLE</div><h2>Vue d&apos;ensemble</h2></div><span className="muted-label"><CalendarDays size={15}/> Phase de fondation</span></div>
             <div className="metrics-grid">
               <Metric label="Compétitions intégrées" value="—" detail="En attente de collecte" icon={Trophy} />
               <Metric label="Matchs historiques" value="—" detail="Dataset en préparation" icon={Database} />
@@ -96,7 +96,7 @@ export default function Home() {
             <div className="empty-panel">
               <div className="empty-icon"><BrainCircuit size={25}/></div>
               <h3>Les modèles sont en construction</h3>
-              <p>Aucun pronostic fictif n'est affiché. Les premières analyses apparaîtront lorsque les données réelles et les tests de fiabilité seront disponibles.</p>
+              <p>Aucun pronostic fictif n&apos;est affiché. Les premières analyses apparaîtront lorsque les données réelles et les tests de fiabilité seront disponibles.</p>
               <div className="empty-foot"><span><ShieldCheck size={15}/> Pas de probabilités inventées</span><span><CloudRain size={15}/> Contexte et météo selon couverture</span></div>
             </div>
           </section>
