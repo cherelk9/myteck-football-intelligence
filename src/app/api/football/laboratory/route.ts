@@ -82,7 +82,8 @@ function evaluate(event:ScenarioEvent,home:Team,away:Team,homeLambda:number,away
   }
   const metric=metricMap[event.market];
   if(!metric)return {...base,probability:null,status:"insufficient",statusLabel:"Données insuffisantes",reason:"Cet événement n'est pas encore pris en charge par les données vérifiées.",sampleMatches:sample,mean:null,method:"Non calculé"};
-  const hv=home[metric.home] as number|null, av=away[metric.away] as number|null;\n  const observedSamples=Math.min(Number(home[metric.samples]),Number(away[metric.samples]));
+  const hv=home[metric.home] as number|null, av=away[metric.away] as number|null;
+  const observedSamples=Math.min(Number(home[metric.samples]),Number(away[metric.samples]));
   if(hv===null||av===null)return {...base,probability:null,status:"insufficient",statusLabel:"Données insuffisantes",reason:"La source ne fournit pas les moyennes nécessaires pour les deux équipes.",sampleMatches:sample,mean:null,method:"Non calculé"};
   if(observedSamples<5)return {...base,probability:null,status:"insufficient",statusLabel:"Échantillon trop faible",reason:reasonBase+" Seulement "+observedSamples+" observations statistiques comparables sont disponibles par équipe. Il en faut au moins cinq pour une estimation exploratoire.",sampleMatches:observedSamples,mean:null,method:"Non calculé"};
   if(event.market==="home_corners"||event.market==="home_shots")mean=hv;
