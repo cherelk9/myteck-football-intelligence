@@ -153,3 +153,58 @@ footer{display:flex;justify-content:space-between;gap:10px;margin-top:40px;paddi
   50%{transform:translateX(18px) rotate(180deg)}
 }
 
+
+
+/* Refined match-loading screen */
+.football-loader{
+  position:fixed;z-index:200;inset:0;display:grid;place-items:center;
+  padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(222,241,229,.72),transparent 48%),#f7faf8;
+  animation:loaderScreenIn .32s ease both;
+}
+.loader-card{
+  width:min(360px,100%);padding:30px 26px 23px;border:1px solid #e5eee8;border-radius:25px;
+  background:rgba(255,255,255,.86);box-shadow:0 22px 70px rgba(24,67,48,.09),inset 0 1px 0 #fff;
+}
+.loader-brand{display:flex;align-items:center;gap:11px}
+.loader-brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#eaf5ee;color:#176b52}
+.loader-brand-mark svg{width:25px;height:25px}
+.loader-brand>span:last-child{display:grid;gap:3px}
+.loader-brand strong{color:#20382c;font-size:12px;letter-spacing:.09em}
+.loader-brand strong i{color:#177456;font-style:normal}
+.loader-brand small{color:#8a9b90;font-size:8px;font-weight:800;letter-spacing:.28em}
+.loader-copy{margin:30px 0 19px}
+.loader-eyebrow{color:#187354;font-size:8px;font-weight:850;letter-spacing:.2em}
+.loader-copy h2{margin:8px 0 5px;color:#1e3529;font:800 25px/1.15 Manrope, sans-serif;letter-spacing:-.055em}
+.loader-copy h2 span{color:#1b805c}
+.loader-copy p{margin:0;color:#819087;font-size:11px}
+.loader-pitch{
+  position:relative;height:112px;overflow:hidden;border:1px solid #d9e9df;border-radius:16px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 32px,rgba(255,255,255,.34) 32px 64px),linear-gradient(145deg,#edf7f0,#e3f1e8);
+}
+.pitch-midline{position:absolute;left:50%;top:0;bottom:0;border-left:1px solid rgba(80,145,108,.18)}
+.pitch-circle{position:absolute;left:calc(50% - 25px);top:31px;width:50px;height:50px;border:1px solid rgba(80,145,108,.2);border-radius:50%}
+.pitch-box{position:absolute;top:30px;width:27px;height:52px;border:1px solid rgba(80,145,108,.2)}
+.pitch-box-left{left:0;border-left:0}.pitch-box-right{right:0;border-right:0}
+.loader-action{position:absolute;left:24px;top:35px;width:110px;height:45px;animation:loaderAdvance 1.65s ease-in-out infinite}
+.runner{position:absolute;left:0;top:0;width:31px;height:43px;animation:loaderStride .34s ease-in-out infinite alternate}
+.runner i{position:absolute;left:10px;top:0;width:10px;height:10px;border-radius:50%;background:#176b52}
+.runner b{position:absolute;left:8px;top:11px;width:14px;height:18px;border-radius:7px 7px 4px 4px;background:#238363;transform-origin:50% 12%;animation:loaderLean .34s ease-in-out infinite alternate}
+.runner em,.runner:after{content:"";position:absolute;left:9px;top:27px;width:5px;height:15px;border-radius:5px;background:#176b52;transform-origin:top center;animation:loaderLeg .22s ease-in-out infinite alternate}
+.runner:after{left:17px;animation-delay:-.11s}
+.chase-ball{position:absolute;left:49px;top:23px;width:13px;height:13px;border:1px solid #176b52;border-radius:50%;background:#fff;box-shadow:0 2px 4px #174d3525;animation:loaderBall .34s ease-in-out infinite alternate}
+.chase-ball i{position:absolute;inset:3px;border-radius:50%;background:#176b52;clip-path:polygon(50% 0,100% 38%,80% 100%,20% 100%,0 38%)}
+.loader-foot{display:flex;align-items:center;gap:8px;margin-top:17px;color:#7d8c82;font-size:9px;font-weight:650}
+.loader-pulse{width:7px;height:7px;border-radius:50%;background:#24825f;box-shadow:0 0 0 4px #e5f3e9;animation:loaderPulse 1.4s ease-in-out infinite}
+.loader-dots{display:flex;gap:3px;margin-left:auto}
+.loader-dots i{width:3px;height:3px;border-radius:50%;background:#8bad99;animation:loaderDot .9s ease-in-out infinite}
+.loader-dots i:nth-child(2){animation-delay:.15s}.loader-dots i:nth-child(3){animation-delay:.3s}
+@keyframes loaderScreenIn{from{opacity:0}to{opacity:1}}
+@keyframes loaderAdvance{0%,100%{transform:translateX(0)}50%{transform:translateX(20px)}}
+@keyframes loaderStride{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-2px) rotate(3deg)}}
+@keyframes loaderLean{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
+@keyframes loaderLeg{from{transform:rotate(-34deg)}to{transform:rotate(38deg)}}
+@keyframes loaderBall{from{transform:translateY(-1px) rotate(0)}to{transform:translateY(2px) rotate(35deg)}}
+@keyframes loaderPulse{50%{box-shadow:0 0 0 7px rgba(36,130,95,0)}}
+@keyframes loaderDot{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:420px){.loader-card{padding:25px 21px 20px}.loader-copy h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.football-loader,.loader-action,.runner,.runner b,.runner em,.runner:after,.chase-ball,.loader-pulse,.loader-dots i{animation:none!important}}
