@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getIntelligenceData } from "@/app/api/football/intelligence/route";
+import { getIntelligenceData } from "@/lib/football-intelligence";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
