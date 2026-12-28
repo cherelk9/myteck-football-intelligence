@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import FootballLab from "@/components/FootballLab";
+import FootballLoader from "@/components/FootballLoader";
+import PwaInstall from "@/components/PwaInstall";
 import {
   Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, CalendarDays,
   Check, ChevronRight, CircleDot, Cloud, Database, Flag, Goal, Menu,
@@ -69,6 +72,7 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("overview");
   const [toast, setToast] = useState<Notice | null>(null);
   const [filter, setFilter] = useState<"all" | "unread">("all");
+  const [booting, setBooting] = useState(true);
 
   useEffect(() => {
     try {
@@ -154,11 +158,11 @@ export default function Home() {
     <main className="shell">
       <header className="topbar">
         <button className="menu-toggle" aria-label="Ouvrir le menu" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)}><Menu size={19}/></button>
-        <a className="brand" href="#overview" onClick={(event) => { event.preventDefault(); goTo("overview"); }}><span className="brand-logo"><Activity size={20}/></span><span>MYTECK <b>FOOTBALL</b></span></a>
+        <a className="brand" href="#overview" onClick={(event) => { event.preventDefault(); goTo("overview"); }}><span className="brand-logo"><Activity size={20}/></span><span className="brand-wordmark"><strong>MYTECK</strong><b>FOOTBALL</b><small>INTELLIGENCE</small></span></a>
         <nav className="top-nav" aria-label="Navigation principale">
           {nav.slice(0, 4).map((item) => <button key={item.id} onClick={() => goTo(item.id)}>{item.label}</button>)}
         </nav>
-        <div className="topbar-tools">
+        <div className="topbar-tools">\n          <PwaInstall />
           <span className="profile-presence" title="Interface disponible"><i/></span>
           <button className={notificationsOpen ? "notification-bell active" : "notification-bell"} aria-label="Ouvrir les notifications" aria-expanded={notificationsOpen} onClick={() => { setNotificationsOpen((value) => !value); setSidebarOpen(false); }}>
             <Bell size={18}/>{unread > 0 && <i>{unread > 99 ? "99+" : unread}</i>}
@@ -213,10 +217,10 @@ export default function Home() {
         <span className="live-notification-icon">{iconFor(toast.kind)}</span><span className="live-notification-copy"><b>{toast.title}</b><small>{toast.message}</small></span><button className="live-notification-close" onClick={() => setToast(null)} aria-label="Fermer"><X size={17}/></button>
       </aside>}
 
-      <div className="content" id="overview">
+      {booting && <FootballLoader />}\n      <div className="content" id="overview">
         <section className="hero">
           <div className="hero-copy">
-            <div className="eyebrow"><Sparkles size={14}/> MYTECK FOOTBALL INTELLIGENCE</div>
+            <div className="eyebrow"><Sparkles size={14}/> LE LABORATOIRE FOOTBALL DE MYTECK</div>
             <h1>Le football, analysé<br/><span>dans chaque détail.</span></h1>
             <p>Nos propres modèles apprennent des matchs, des équipes et de leurs événements pour produire des statistiques et des prévisions mesurées.</p>
             <div className="hero-tags"><span><Database size={14}/> Données structurées</span><span><BrainCircuit size={14}/> Modèles maison</span><span><ShieldCheck size={14}/> Résultats vérifiés</span></div>
@@ -241,7 +245,7 @@ export default function Home() {
 
         <section className="section" id="predictions">
           <div className="section-heading"><div><div className="eyebrow">MOTEUR PRÉDICTIF</div><h2>Pronostics IA</h2><p>Les prévisions seront publiées après collecte, entraînement et validation des modèles.</p></div><span className="status-pill"><i/> En préparation</span></div>
-          <div className="empty-panel"><div className="empty-icon"><BrainCircuit size={25}/></div><h3>Les modèles sont en construction</h3><p>Aucun pronostic fictif n’est affiché. Les premières analyses apparaîtront lorsque les données réelles et les tests de fiabilité seront disponibles.</p><div className="empty-foot"><span><ShieldCheck size={15}/> Pas de probabilités inventées</span><span><Cloud size={15}/> Contexte et météo selon couverture</span></div></div>
+          <FootballLab />
         </section>
 
         <section className="section" id="laboratory">
