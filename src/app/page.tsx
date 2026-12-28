@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import IntelligenceDashboard from "@/components/IntelligenceDashboard";
 import MatchFeed from "@/components/MatchFeed";
 import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, Check, ChevronRight, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined } from "lucide-react";
@@ -21,6 +22,8 @@ const eventGroups = [
   { title: "Jeu collectif", icon: Waves, items: ["Possession", "Passes réussies", "Duels", "Attaques dangereuses"] },
   { title: "Joueurs", icon: Activity, items: ["Buteur potentiel", "Tirs par joueur", "Passe décisive", "Carton joueur"] },
 ];
+
+const eventMarket: Record<string,string> = {"1N2":"1n2","Score exact":"score-exact","Buts par équipe":"buts-equipe","Mi-temps / fin de match":"mi-temps","Total corners":"corners-total","Corners par équipe":"corners-equipe","1re mi-temps":"corners-1ere","2e mi-temps":"corners-2e","Tirs totaux":"tirs","Tirs cadrés":"tirs-cadres","Occasions franches":"occasions","Expected Goals":"xg","Cartons jaunes":"jaunes","Cartons rouges":"rouges","Fautes":"fautes","Hors-jeu":"hors-jeu","Possession":"possession","Passes réussies":"passes","Duels":"duels","Attaques dangereuses":"attaques","Buteur potentiel":"buteur","Tirs par joueur":"tirs-joueur","Passe décisive":"passe-decisive","Carton joueur":"carton-joueur"};
 
 const nav = [
   { id: "overview", label: "Vue générale", detail: "Tableau de bord", icon: Gauge },
@@ -239,7 +242,7 @@ export default function Home() {
 
         <section className="section" id="events">
           <div className="section-heading"><div><div className="eyebrow">COUVERTURE DU MOTEUR</div><h2>Événements analysés</h2><p>Une architecture multi-événements, du résultat aux statistiques individuelles.</p></div><a className="text-link" href="/laboratoire">Ouvrir le laboratoire <ArrowUpRight size={15}/></a></div>
-          <div className="event-grid">{eventGroups.map((group) => { const Icon = group.icon; return <article className="event-card" key={group.title}><div className="event-card-title"><span><Icon size={18}/></span><b>{group.title}</b><ChevronRight size={16}/></div><div className="event-pills">{group.items.map((item) => <span key={item}>{item}</span>)}</div></article>; })}</div>
+          <div className="event-grid">{eventGroups.map((group) => { const Icon = group.icon; return <article className="event-card" key={group.title}><Link className="event-card-title event-card-title-link" href={"/evenements?market="+eventMarket[group.items[0]]}><span><Icon size={18}/></span><b>{group.title}</b><ChevronRight size={16}/></Link><div className="event-pills">{group.items.map((item) => <Link className="event-pill" href={"/evenements?market="+eventMarket[item]} key={item}>{item}</Link>)}</div></article>; })}</div>
         </section>
 
         <section className="section" id="laboratory">
