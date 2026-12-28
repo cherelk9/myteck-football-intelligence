@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Low-noise HTTP health monitor for a deployed Render service.
 
 This is an observer, not a keep-alive mechanism. Run it from an external
@@ -15,7 +14,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 
@@ -48,7 +47,7 @@ def check(url: str, timeout: float) -> dict[str, Any]:
             "latency_ms": round((time.monotonic() - started) * 1000),
         }
 
-    result["checked_at"] = datetime.now(timezone.utc).isoformat()
+    result["checked_at"] = datetime.now(UTC).isoformat()
     result["url"] = url
     print(json.dumps(result, ensure_ascii=False), flush=True)
     return result
