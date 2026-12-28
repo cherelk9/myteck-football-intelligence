@@ -244,7 +244,7 @@ export default function Home() {
 
         <section className="section" id="laboratory">
           <div className="section-heading"><div><div className="eyebrow">APPRENTISSAGE & QUALITÉ</div><h2>Laboratoire ML</h2><p>Teste des scénarios personnalisés et consulte les probabilités, les limites des données et les raisons de chaque verdict.</p></div><a className="text-link" href="/laboratoire">Accéder au simulateur <ArrowUpRight size={15}/></a></div>
-          <div className="laboratory-panel"><div className="lab-icon"><BrainCircuit size={22}/></div><div><b>Simulateur événementiel</b><p>Évalue plusieurs matchs, du 1N2 au score exact et aux statistiques d’équipe. Les événements non documentés sont signalés comme indisponibles.</p></div><a className="lab-open-link" href="/laboratoire">Ouvrir <ArrowUpRight size={14}/></a></div>
+          <div className="laboratory-panel"><div className="lab-icon"><BrainCircuit size={22}/></div><div><b>Simulateur événementiel</b><p>Évalue plusieurs matchs, du 1N2 au score exact et aux statistiques d’équipe. Les événements non documentés sont signalés comme indisponibles.</p></div><a className="text-link" href="/laboratoire">Ouvrir <ArrowUpRight size={14}/></a></div>
         </section>
         <footer><span>© {new Date().getFullYear()} MYTECK FOOTBALL INTELLIGENCE</span><span>Des données vérifiées. Des modèles évalués. Aucune certitude artificielle.</span></footer>
       </div>
