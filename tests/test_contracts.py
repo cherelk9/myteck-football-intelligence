@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -22,7 +22,7 @@ def test_event_observation_preserves_period_and_source():
         match_id="match-1",
         event_type="corner",
         source="test-provider",
-        observed_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        observed_at=datetime(2026, 1, 1, tzinfo=UTC),
         period=MatchPeriod.FIRST_HALF,
         minute=23,
         verified=True,
