@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Activity, ArrowLeft, BadgeCheck, BrainCircuit, CircleAlert, CircleCheck, CircleX, Plus, RefreshCw, ShieldCheck, Trash2, WandSparkles } from "lucide-react";
+import PersistentNav from "@/components/PersistentNav";
+import { BadgeCheck, BrainCircuit, CircleAlert, CircleCheck, CircleX, Plus, RefreshCw, ShieldCheck, Trash2, WandSparkles } from "lucide-react";
 
 type Market="home_win"|"draw"|"away_win"|"exact_score"|"over_goals"|"total_corners"|"home_corners"|"away_corners"|"first_half_corners"|"total_shots"|"home_shots"|"away_shots"|"shots_on_target"|"total_cards"|"total_fouls"|"total_offsides"|"possession"|"passes"|"player_scorer"|"player_shots"|"clear_chances"|"dangerous_attacks"|"duels";
 type EventDraft={id:string;market:Market;value:number;operator:"gte"|"lte"|"eq";score:string};
