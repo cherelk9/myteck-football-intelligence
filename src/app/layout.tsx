@@ -9,10 +9,10 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/icon-192.svg?v=2", type: "image/svg+xml", sizes: "192x192" },
-      { url: "/icon-512.svg?v=2", type: "image/svg+xml", sizes: "512x512" }
+      { url: "/icon-192.png?v=3", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png?v=3", type: "image/png", sizes: "512x512" }
     ],
-    apple: [{ url: "/icon-192.svg?v=2", type: "image/svg+xml", sizes: "192x192" }]
+    apple: [{ url: "/icon-180.png?v=3", type: "image/png", sizes: "180x180" }]
   },
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Myteck Football" },
 };
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#176b52",
+  themeColor: "#e8f3ee",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
