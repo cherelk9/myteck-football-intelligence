@@ -6,8 +6,8 @@ import FootballLoader from "@/components/FootballLoader";
 import PwaInstall from "@/components/PwaInstall";
 import {
   Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, CalendarDays,
-  Check, ChevronRight, CircleDot, Cloud, Database, Flag, Goal, Menu,
-  ShieldCheck, Sparkles, Target, Trophy, Waves, X, Trash2, CheckCheck,
+  Check, ChevronRight, CircleDot, Database, Flag, Goal, Menu,
+  ShieldCheck, Sparkles, Target, Trophy, Waves, X, Trash2,
   Gauge, ChartNoAxesCombined
 } from "lucide-react";
 
