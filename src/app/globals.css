@@ -314,3 +314,13 @@ html,body{max-width:100%;overflow-x:clip}
   .horizontal-scroll-note small{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.ticket-grid,.fixture-list,.live-fixture-list,.prediction-filter{scroll-behavior:auto}}
+
+
+/* Shared application chrome for all internal Myteck routes */
+.persistent-topbar{width:100%;max-width:1120px;box-sizing:border-box;margin:0 auto;padding:0 clamp(13px,2vw,22px);background:rgba(247,248,250,.94)}
+.persistent-topbar .top-nav a{flex:0 0 auto;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#687386;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+.persistent-topbar .top-nav a:hover,.persistent-topbar .top-nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.persistent-topbar .notification-bell{display:grid;place-items:center;text-decoration:none}
+.persistent-topbar .profile-button{display:grid;place-items:center;text-decoration:none}
+@media(max-width:1050px){.persistent-topbar .top-nav a{padding:9px 8px;font-size:10px}}
+@media(max-width:700px){.persistent-topbar{height:62px;padding:0 2px;margin:0 auto}.persistent-topbar .top-nav{display:none}}
