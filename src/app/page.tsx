@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import FootballLab from "@/components/FootballLab";
-import FootballLoader from "@/components/FootballLoader";
 import MatchFeed from "@/components/MatchFeed";
 import {
   Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, CalendarDays,
@@ -72,10 +71,8 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("overview");
   const [toast, setToast] = useState<Notice | null>(null);
   const [filter, setFilter] = useState<"all" | "unread">("all");
-  const [booting, setBooting] = useState(true);
 
   useEffect(() => {
-    const bootTimer = window.setTimeout(() => setBooting(false), 650);
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "[]") as Notice[];
       const deleted = new Set<string>(JSON.parse(localStorage.getItem(TOMBSTONES) || "[]"));
@@ -88,7 +85,6 @@ export default function Home() {
         .then(() => setPushState("Service Worker prêt · push serveur à connecter"))
         .catch(() => setPushState("Service Worker indisponible"));
     }
-    return () => window.clearTimeout(bootTimer);
   }, []);
 
   useEffect(() => {
@@ -231,7 +227,7 @@ export default function Home() {
         <span className="live-notification-icon">{iconFor(toast.kind)}</span><span className="live-notification-copy"><b>{toast.title}</b><small>{toast.message}</small></span><button className="live-notification-close" onClick={() => setToast(null)} aria-label="Fermer"><X size={17}/></button>
       </aside>}
 
-      {booting && <FootballLoader />}\n      <div className="content" id="overview">
+      <div className="content" id="overview">
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><Sparkles size={14}/> LE LABORATOIRE FOOTBALL DE MYTECK</div>
