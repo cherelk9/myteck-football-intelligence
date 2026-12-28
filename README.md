@@ -19,9 +19,10 @@ The system is built around our own reproducible datasets, trained models, chrono
 4. Evaluate with chronological holdouts and walk-forward validation.
 5. Publish a model only after it passes documented quality gates.
 6. Keep model training separate from public application reads.
-7. Use cached, precomputed public snapshots to reduce Firebase reads and writes.
-8. Keep secrets out of Git and never commit API keys or Firebase service-account files.
+7. Use cached, precomputed public snapshots to reduce Render resource consumption and database traffic.
+8. Keep secrets out of Git and never commit API keys or service-account files.
 9. Support all available football levels and regions, including youth and lower divisions, while displaying actual data coverage.
+10. Track resource usage, batch writes, deduplicate ingestion, and pause nonessential jobs before approaching free-tier limits.
 
 ## Initial event families
 
@@ -40,6 +41,7 @@ The system is built around our own reproducible datasets, trained models, chrono
 - `configs/`: non-secret project configuration.
 - `tests/`: automated tests.
 - `.github/workflows/`: quality checks and later scheduled pipelines.
+- `scripts/monitor_render.py`: low-noise HTTP health monitor for a deployed Render service.
 
 ## Local development
 
@@ -56,4 +58,4 @@ pytest
 
 This repository currently contains the engineering foundation and event taxonomy. No model is yet certified for production, no live predictions are claimed, and no external provider credentials are stored here.
 
-See [DATA_GOVERNANCE.md](DATA_GOVERNANCE.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
+The Render project has been created, but a dedicated application service and live health URL have not yet been provisioned. See [Render monitoring](docs/RENDER_MONITORING.md), [DATA_GOVERNANCE.md](DATA_GOVERNANCE.md), and [docs/ROADMAP.md](docs/ROADMAP.md).
