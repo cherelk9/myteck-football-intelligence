@@ -1,29 +1,45 @@
-const CACHE = "myteck-football-shell-v1";
+const CACHE = "myteck-football-shell-v2";
+const STATIC_CACHE = "myteck-football-static-v1";
+const CORE = ["/", "/manifest.webmanifest", "/icon-192.svg", "/icon-512.svg"];
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["/"])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
   self.skipWaiting();
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)));
+    await Promise.all(keys.filter((key) => ![CACHE, STATIC_CACHE].includes(key)).map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
 });
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/_next/")) return;
-  event.respondWith(fetch(event.request).then((response) => {
-    if (response.ok && event.request.mode === "navigate") {
-      const copy = response.clone();
-      void caches.open(CACHE).then((cache) => cache.put("/", copy));
-    }
-    return response;
-  }).catch(async () => {
-    const cached = await caches.match("/");
-    return cached || Response.error();
-  }));
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await (await caches.open(CACHE)).put("/", response.clone());
+        return response;
+      } catch {
+        return (await caches.match("/")) || Response.error();
+      }
+    })());
+    return;
+  }
+  if (url.pathname.startsWith("/_next/static/") || /\.(?:svg|png|webp|woff2?|css|js)$/.test(url.pathname) || url.pathname === "/manifest.webmanifest") {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      const cached = await cache.match(request);
+      const network = fetch(request).then((response) => {
+        if (response.ok) void cache.put(request, response.clone());
+        return response;
+      }).catch(() => cached);
+      return cached || await network || Response.error();
+    })());
+  }
 });
 self.addEventListener("push", (event) => {
   let data = {};
@@ -31,8 +47,8 @@ self.addEventListener("push", (event) => {
   const title = data.title || "Myteck Football Intelligence";
   const options = {
     body: data.message || data.body || "Une nouvelle information football est disponible.",
-    icon: "/icon-192.png",
-    badge: "/icon-192.png",
+    icon: "/icon-192.svg",
+    badge: "/icon-192.svg",
     tag: data.id || "myteck-football-alert",
     data: { url: data.href || "/" },
     renotify: false
