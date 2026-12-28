@@ -34,7 +34,7 @@ const upcoming=fixtures.ok?csv(await fixtures.text()):[];
 const oddsRows=odds&&odds.ok?csv(await odds.text()):[];
 return{s,played,upcoming,oddsRows};}
 async function build(){
-const collected=await Promise.allSettled(SOURCES.map(fetchSource));const packs=collected.flatMap(x=>x.status==="fulfilled"?[x.value]:[]);
+const packs:Awaited<ReturnType<typeof fetchSource>>[]=[];let sourceCursor=0;const sourceWorker=async()=>{while(sourceCursor<SOURCES.length){const source=SOURCES[sourceCursor++];try{packs.push(await fetchSource(source));}catch{/* Keep other competitions alive when one source is down. */}}};await Promise.all(Array.from({length:6},()=>sourceWorker()));
 if(!packs.length)throw new Error("NO_HISTORICAL_DATA");
 const now=new Date(),teams=new Map<string,Team>(),matches:Match[]=[],fixtures:{id:string;date:string;time:string;home:string;away:string;league:string;country:string;odds:{home:number|null;draw:number|null;away:number|null;over25:number|null;btts:number|null;books:number;updatedAt:string|null};prediction:{homeWin:number;draw:number;awayWin:number;over25:number;btts:number;expectedGoalsHome:number;expectedGoalsAway:number;method:string;sampleMatches:number}}[]=[];
 const team=(name:string,source:Source)=>{const key=source.folder+"|"+name;let t=teams.get(key);if(!t){t={name,league:source.league,country:source.country,played:0,wins:0,draws:0,losses:0,scored:0,conceded:0,corners:0,shots:0,shotsOnTarget:0,cards:0,cornersPlayed:0,shotsPlayed:0,targetPlayed:0,cardsPlayed:0,recent:[],elo:1500};teams.set(key,t);}return t;};
