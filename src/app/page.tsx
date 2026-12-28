@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import FootballLab from "@/components/FootballLab";
 import FootballLoader from "@/components/FootballLoader";
-import PwaInstall from "@/components/PwaInstall";
 import MatchFeed from "@/components/MatchFeed";
 import {
   Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, CalendarDays,
