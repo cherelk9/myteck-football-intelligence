@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 /* MYTECK FOOTBALL INTELLIGENCE — Myteck Sport visual system */
 :root{color-scheme:light;--ink:#151b2b;--muted:#7b8495;--soft:#a4abba;--line:#e9edf2;--paper:#f7f8fa;--surface:#fff;--surface-2:#f1f4f7;--accent:#176b52;--accent-strong:#105640;--accent-soft:#e8f3ee;--live:#e34e5c;--radius:18px;--shadow:0 12px 35px rgba(20,32,48,.055);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,a{font:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}
