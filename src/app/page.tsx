@@ -176,7 +176,7 @@ export default function Home() {
         <nav className="top-nav" aria-label="Navigation principale">
           {nav.slice(0, 4).map((item) => <button key={item.id} onClick={() => goTo(item.id)}>{item.label}</button>)}
         </nav>
-        <div className="topbar-tools">\n          <PwaInstall />
+        <div className="topbar-tools">
           <span className="profile-presence" title="Interface disponible"><i/></span>
           <button className={notificationsOpen ? "notification-bell active" : "notification-bell"} aria-label="Ouvrir les notifications" aria-expanded={notificationsOpen} onClick={() => { setNotificationsOpen((value) => !value); setSidebarOpen(false); }}>
             <Bell size={18}/>{unread > 0 && <i>{unread > 99 ? "99+" : unread}</i>}
