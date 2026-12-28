@@ -54,7 +54,8 @@ function evaluate(event:ScenarioEvent,home:Team,away:Team,homeLambda:number,away
   const base={id:event.id,market:event.market,label:marketLabel(event.market)};
   const sample=Math.min(home.played,away.played);
   const reasonBase=`Échantillon historique : ${home.name} (${home.played} matchs) et ${away.name} (${away.played} matchs), dans les compétitions présentes dans la base.`;
-  let probability:number|null=null,mean:number|null=null,method="Elo + Poisson";
+  let probability:number|null=null,mean:number|null=null;
+  const method="Elo + Poisson";
   if(event.market==="home_win"||event.market==="draw"||event.market==="away_win"){
     const p=fixture?{home:fixture.prediction.homeWin/100,draw:fixture.prediction.draw/100,away:fixture.prediction.awayWin/100}:outcomeProbabilities(homeLambda,awayLambda,home.elo,away.elo);
     probability=p[event.market];
