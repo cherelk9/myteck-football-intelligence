@@ -75,6 +75,7 @@ export default function Home() {
   const [booting, setBooting] = useState(true);
 
   useEffect(() => {
+    const bootTimer = window.setTimeout(() => setBooting(false), 650);
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "[]") as Notice[];
       const deleted = new Set<string>(JSON.parse(localStorage.getItem(TOMBSTONES) || "[]"));
@@ -87,6 +88,7 @@ export default function Home() {
         .then(() => setPushState("Service Worker prêt · push serveur à connecter"))
         .catch(() => setPushState("Service Worker indisponible"));
     }
+    return () => window.clearTimeout(bootTimer);
   }, []);
 
   useEffect(() => {
