@@ -39,7 +39,7 @@ The application also reads the same 18 configured competitions' 2026/27 results 
 - Endpoint: `/api/football/intelligence`.
 - It derives team W/D/L, goals for/against, last-five form, Elo, and per-match shots, shots on target, corners and cards only where those source fields are populated.
 - Upcoming match estimates use a transparent Elo + Poisson baseline and team/league scoring rates. Matches are skipped unless both teams have at least two recorded results.
-- It creates four informational ticket groups (prudent, balanced, draws, mixed, goals) from those estimates. These are not bookmaker coupons with guaranteed odds; bookmaker odds have not yet been integrated into the ticket calculation.
+- It creates five informational ticket groups (prudent, balanced, draws, mixed, goals) from those estimates. These are not bookmaker coupons with guaranteed odds; bookmaker odds have not yet been integrated into the ticket calculation.
 - The result is cached in process memory for 30 minutes. The source files are daily updated; do not poll more often than necessary.
 - Missing statistics are kept null/unknown rather than coerced to zero.
 - The baseline is not a trained CatBoost model, has not passed walk-forward validation, and must not be described as certified or reliable betting advice.
