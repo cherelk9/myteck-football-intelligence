@@ -1,14 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import FootballLab from "@/components/FootballLab";
+import IntelligenceDashboard from "@/components/IntelligenceDashboard";
 import MatchFeed from "@/components/MatchFeed";
-import {
-  Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, CalendarDays,
-  Check, ChevronRight, CircleDot, Database, Flag, Goal, Menu,
-  ShieldCheck, Sparkles, Target, Trophy, Waves, X, Trash2,
-  Gauge, ChartNoAxesCombined
-} from "lucide-react";
+import {  } from "lucide-react";
 
 type NoticeKind = "goal" | "live" | "analysis" | "prediction" | "result" | "system";
 type Notice = { id: string; title: string; message: string; kind: NoticeKind; createdAt: number; read: boolean; href: string };
@@ -238,25 +233,12 @@ export default function Home() {
           <div className="hero-side-mark"><div className="hero-orbit"><span>⚽</span></div><div className="hero-chip chip-one"><Activity size={14}/> Event intelligence</div><div className="hero-chip chip-two"><Target size={14}/> Model learning</div></div>
         </section>
 
-        <section className="section" id="statistics">
-          <div className="section-heading"><div><div className="eyebrow">CENTRE DE CONTRÔLE</div><h2>Vue d’ensemble</h2><p>Une lecture claire de l’état réel du projet et de ses données.</p></div><span className="muted-label"><CalendarDays size={15}/> Phase de fondation</span></div>
-          <div className="metrics-grid">
-            <Metric label="Compétitions intégrées" value="—" detail="En attente de collecte" icon={Trophy}/>
-            <Metric label="Matchs historiques" value="—" detail="Dataset en préparation" icon={Database}/>
-            <Metric label="Modèles certifiés" value="0" detail="Aucun modèle promu" icon={BrainCircuit}/>
-            <Metric label="Événements suivis" value="6 familles" detail="Catalogue initial défini" icon={Activity}/>
-          </div>
-          <MatchFeed />
-        </section>
+        <MatchFeed />
+        <IntelligenceDashboard />
 
         <section className="section" id="events">
           <div className="section-heading"><div><div className="eyebrow">COUVERTURE DU MOTEUR</div><h2>Événements analysés</h2><p>Une architecture multi-événements, du résultat aux statistiques individuelles.</p></div><a className="text-link" href="https://github.com/cherelk9/myteck-football-intelligence" target="_blank" rel="noreferrer">Voir le laboratoire <ArrowUpRight size={15}/></a></div>
           <div className="event-grid">{eventGroups.map((group) => { const Icon = group.icon; return <article className="event-card" key={group.title}><div className="event-card-title"><span><Icon size={18}/></span><b>{group.title}</b><ChevronRight size={16}/></div><div className="event-pills">{group.items.map((item) => <span key={item}>{item}</span>)}</div></article>; })}</div>
-        </section>
-
-        <section className="section" id="predictions">
-          <div className="section-heading"><div><div className="eyebrow">MOTEUR PRÉDICTIF</div><h2>Pronostics IA</h2><p>Les prévisions seront publiées après collecte, entraînement et validation des modèles.</p></div><span className="status-pill"><i/> En préparation</span></div>
-          <FootballLab />
         </section>
 
         <section className="section" id="laboratory">
@@ -269,6 +251,3 @@ export default function Home() {
   );
 }
 
-function Metric({ label, value, detail, icon: Icon }: { label: string; value: string; detail: string; icon: typeof Activity }) {
-  return <div className="metric-card"><div className="metric-top"><span>{label}</span><Icon size={17}/></div><strong>{value}</strong><small>{detail}</small></div>;
-}
