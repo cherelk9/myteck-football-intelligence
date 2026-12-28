@@ -219,3 +219,11 @@ html,body{max-width:100%;overflow-x:clip}
   .hero-side-mark{display:none!important}
   .hero h1,.hero p{overflow-wrap:anywhere}
 }
+
+/* Compact live-score rows */
+.live-fixture-list{display:grid;gap:8px;margin:0 0 12px}
+.live-fixture-row{padding:11px 13px;border:1px solid rgba(30,90,65,.14);border-radius:10px;background:rgba(255,255,255,.8)}
+.live-fixture-row .fixture-teams{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.live-score{font-variant-numeric:tabular-nums;white-space:nowrap;color:#176b4a}
+.live-label{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:#b45309}
+.feed-disclaimer a{color:#176b4a;text-decoration:underline;text-underline-offset:2px}
