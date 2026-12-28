@@ -3,15 +3,6 @@ name: Web CI
 on:
   push:
     branches: [main]
-    paths:
-      - "src/app/**"
-      - "src/components/**"
-      - "package.json"
-      - "package-lock.json"
-      - "tsconfig.json"
-      - "next.config.ts"
-      - "eslint.config.mjs"
-      - ".github/workflows/web-ci.yml"
   pull_request:
     branches: [main]
   workflow_dispatch:
