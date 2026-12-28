@@ -33,3 +33,17 @@ SportScore publishes a no-key REST API for live/recent football matches, match d
 
 ## Notifications
 The first pass detects newly observed fixtures and dispatches in-app/browser notifications while the PWA is open. It does not promise delivery while the app is closed. Background iOS web push still needs VAPID configuration, subscription registration, durable storage and a sender process.
+
+## Automatic analysis endpoint (first operational baseline)
+The application also reads the same 18 configured competitions' 2026/27 results and upcoming fixtures:
+- Endpoint: `/api/football/intelligence`.
+- It derives team W/D/L, goals for/against, last-five form, Elo, and per-match shots, shots on target, corners and cards only where those source fields are populated.
+- Upcoming match estimates use a transparent Elo + Poisson baseline and team/league scoring rates. Matches are skipped unless both teams have at least two recorded results.
+- It creates four informational ticket groups (prudent, balanced, draws, mixed, goals) from those estimates. These are not bookmaker coupons with guaranteed odds; bookmaker odds have not yet been integrated into the ticket calculation.
+- The result is cached in process memory for 30 minutes. The source files are daily updated; do not poll more often than necessary.
+- Missing statistics are kept null/unknown rather than coerced to zero.
+- The baseline is not a trained CatBoost model, has not passed walk-forward validation, and must not be described as certified or reliable betting advice.
+- The current feed is limited to the 18 explicitly configured competitions; it is not a full 147-league or Cameroon-wide feed.
+
+## User-facing notifications
+The browser dashboard now emits an in-app notification when the generated ticket signature changes. Browser notifications require permission and the PWA to be open/active for polling. True closed-app push is not yet configured; it needs a VAPID key pair, persistent subscription storage and a scheduled sender.
