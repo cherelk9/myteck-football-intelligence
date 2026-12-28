@@ -13,7 +13,7 @@ type Market =
   | "clear_chances" | "dangerous_attacks" | "duels";
 type ScenarioEvent = { id: string; market: Market; value?: number; operator?: "gte" | "lte" | "eq"; score?: string };
 type ScenarioMatch = { id: string; home: string; away: string; events: ScenarioEvent[] };
-type Team = { name: string; league: string; country: string; played: number; wins: number; draws: number; losses: number; goalsFor: number; goalsAgainst: number; avgCorners: number|null; avgShots: number|null; avgShotsOnTarget: number|null; avgCards: number|null; avgFouls: number|null; avgOffsides: number|null; elo: number };
+type Team = { name: string; league: string; country: string; played: number; wins: number; draws: number; losses: number; goalsFor: number; goalsAgainst: number; avgCorners: number|null; avgShots: number|null; avgShotsOnTarget: number|null; avgCards: number|null; avgFouls: number|null; avgOffsides: number|null; cornersSamples:number; shotsSamples:number; shotsOnTargetSamples:number; cardsSamples:number; foulsSamples:number; offsidesSamples:number; elo: number };
 type Fixture = { home: string; away: string; league: string; prediction: { homeWin:number; draw:number; awayWin:number; expectedGoalsHome:number; expectedGoalsAway:number; sampleMatches:number } };
 type Intelligence = { teams: Team[]; fixtures: Fixture[]; model: { name:string; status:string; validation:string }; coverage: { competitions:number; completedMatches:number } };
 
@@ -71,10 +71,10 @@ function evaluate(event:ScenarioEvent,home:Team,away:Team,homeLambda:number,away
     probability=countProbability(total,Math.ceil(target),event.operator||"gte");mean=total;
     return result(base,probability,sample,reasonBase+` Moyenne de buts attendue : ${total.toFixed(2)} au total. Calcul Poisson indicatif pour le seuil ${event.operator==="lte"?"≤":event.operator==="eq"?"=":"≥"} ${target}.`,method,mean);
   }
-  const metricMap:Partial<Record<Market,{home:keyof Team;away:keyof Team;poisson:boolean}>>={
-    total_corners:{home:"avgCorners",away:"avgCorners",poisson:true},home_corners:{home:"avgCorners",away:"avgCorners",poisson:true},away_corners:{home:"avgCorners",away:"avgCorners",poisson:true},
-    total_shots:{home:"avgShots",away:"avgShots",poisson:true},home_shots:{home:"avgShots",away:"avgShots",poisson:true},away_shots:{home:"avgShots",away:"avgShots",poisson:true},
-    shots_on_target:{home:"avgShotsOnTarget",away:"avgShotsOnTarget",poisson:true},total_cards:{home:"avgCards",away:"avgCards",poisson:true},total_fouls:{home:"avgFouls",away:"avgFouls",poisson:true},total_offsides:{home:"avgOffsides",away:"avgOffsides",poisson:true}
+  const metricMap:Partial<Record<Market,{home:keyof Team;away:keyof Team;samples:keyof Team;poisson:boolean}>>={
+    total_corners:{home:"avgCorners",away:"avgCorners",samples:"cornersSamples",poisson:true},home_corners:{home:"avgCorners",away:"avgCorners",samples:"cornersSamples",poisson:true},away_corners:{home:"avgCorners",away:"avgCorners",samples:"cornersSamples",poisson:true},
+    total_shots:{home:"avgShots",away:"avgShots",samples:"shotsSamples",poisson:true},home_shots:{home:"avgShots",away:"avgShots",samples:"shotsSamples",poisson:true},away_shots:{home:"avgShots",away:"avgShots",samples:"shotsSamples",poisson:true},
+    shots_on_target:{home:"avgShotsOnTarget",away:"avgShotsOnTarget",samples:"shotsOnTargetSamples",poisson:true},total_cards:{home:"avgCards",away:"avgCards",samples:"cardsSamples",poisson:true},total_fouls:{home:"avgFouls",away:"avgFouls",samples:"foulsSamples",poisson:true},total_offsides:{home:"avgOffsides",away:"avgOffsides",samples:"offsidesSamples",poisson:true}
   };
   if(event.market==="first_half_corners"||event.market==="possession"||event.market==="passes"||event.market==="player_scorer"||event.market==="player_shots"||event.market==="clear_chances"||event.market==="dangerous_attacks"||event.market==="duels"){
     const why=event.market==="first_half_corners"?"La source ne sépare pas les corners par mi-temps.":event.market==="player_scorer"||event.market==="player_shots"?"Aucune statistique individuelle de joueur n'est disponible dans la base actuelle.":"La base actuelle ne fournit pas une distribution historique fiable pour cet événement.";
@@ -82,14 +82,14 @@ function evaluate(event:ScenarioEvent,home:Team,away:Team,homeLambda:number,away
   }
   const metric=metricMap[event.market];
   if(!metric)return {...base,probability:null,status:"insufficient",statusLabel:"Données insuffisantes",reason:"Cet événement n'est pas encore pris en charge par les données vérifiées.",sampleMatches:sample,mean:null,method:"Non calculé"};
-  const hv=home[metric.home] as number|null, av=away[metric.away] as number|null;
+  const hv=home[metric.home] as number|null, av=away[metric.away] as number|null;\n  const observedSamples=Math.min(Number(home[metric.samples]),Number(away[metric.samples]));
   if(hv===null||av===null)return {...base,probability:null,status:"insufficient",statusLabel:"Données insuffisantes",reason:"La source ne fournit pas les moyennes nécessaires pour les deux équipes.",sampleMatches:sample,mean:null,method:"Non calculé"};
-  if(sample<5)return {...base,probability:null,status:"insufficient",statusLabel:"Échantillon trop faible",reason:reasonBase+" Il faut au moins cinq matchs observés par équipe pour produire une estimation exploratoire.",sampleMatches:sample,mean:null,method:"Non calculé"};
+  if(observedSamples<5)return {...base,probability:null,status:"insufficient",statusLabel:"Échantillon trop faible",reason:reasonBase+" Seulement "+observedSamples+" observations statistiques comparables sont disponibles par équipe. Il en faut au moins cinq pour une estimation exploratoire.",sampleMatches:observedSamples,mean:null,method:"Non calculé"};
   if(event.market==="home_corners"||event.market==="home_shots")mean=hv;
   else if(event.market==="away_corners"||event.market==="away_shots")mean=av;
   else mean=hv+av;
   probability=countProbability(mean, event.value??0, event.operator||"gte");
-  return result(base,probability,sample,reasonBase+` Moyenne observée estimée : ${mean.toFixed(2)} par match. La distribution de comptage Poisson est une approximation exploratoire, non calibrée sur un historique indépendant.`, "Poisson sur moyennes observées",mean);
+  return result(base,probability,observedSamples,reasonBase+` Moyenne observée estimée : ${mean.toFixed(2)} par match. La distribution de comptage Poisson est une approximation exploratoire, non calibrée sur un historique indépendant.`, "Poisson sur moyennes observées",mean);
 }
 function result(base:{id:string;market:Market;label:string},probability:number,sampleMatches:number,reason:string,method:string,mean:number|null=null) {
   const pct=Number((probability*100).toFixed(1));
