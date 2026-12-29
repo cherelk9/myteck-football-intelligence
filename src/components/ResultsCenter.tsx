@@ -1,14 +1,17 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import {Check,Clock3,RefreshCw,Trophy,X,Target,Flag,Activity,ShieldCheck} from "lucide-react";
-import {settlePick,settleTicket} from "@/lib/result-settlement";\nimport type {MatchResult,TicketLedger} from "@/lib/result-settlement";
-const LEDGER="myteck-football-ticket-ledger-v1";\nconst MODEL_LEDGER="myteck-football-match-predictions-v1";
+import {settlePick,settleTicket} from "@/lib/result-settlement";
+import type {MatchResult,TicketLedger} from "@/lib/result-settlement";
+const LEDGER="myteck-football-ticket-ledger-v1";
+const MODEL_LEDGER="myteck-football-match-predictions-v1";
 type Payload={ok:boolean;generatedAt:string;completedMatches:number;results:MatchResult[];provider:string};
 const dateLabel=(value:string)=>new Date(value+"T12:00:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"});
 const verdictLabel=(v:"won"|"lost"|"pending")=>v==="won"?"Réussi":v==="lost"?"Manqué":"En attente";
 export default function ResultsCenter(){
  const [payload,setPayload]=useState<Payload|null>(null);
- const [ledger,setLedger]=useState<TicketLedger[]>([]);\n const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);
+ const [ledger,setLedger]=useState<TicketLedger[]>([]);
+ const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState("");
  const [filter,setFilter]=useState<"all"|"predicted"|"won"|"lost">("all");
