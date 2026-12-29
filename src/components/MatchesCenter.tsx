@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Activity, CalendarDays, Clock3, RefreshCw, Search, Star, Trophy } from "lucide-react";
 import "./matches-center.css";
 
@@ -100,7 +100,7 @@ export default function MatchesCenter() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  async function load() {
+  const load = useCallback(async () => {
     setBusy(true);
     try {
       const response = await fetch("/api/football/fixtures", { cache: "no-store" });
@@ -113,13 +113,13 @@ export default function MatchesCenter() {
     } finally {
       setBusy(false);
     }
-  }
+  }, []);
 
   useEffect(() => {
     void load();
     const timer = window.setInterval(() => void load(), 60_000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [load]);
 
   const live = useMemo(() => feed?.liveMatches || [], [feed]);
   const upcoming = useMemo(() => (feed?.fixtures || [])
