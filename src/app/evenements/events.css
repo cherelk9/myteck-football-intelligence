@@ -19,3 +19,8 @@
 .events-match-section{scroll-margin-top:88px}
 @keyframes eventFiltersIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.event-explorer{padding:15px;border-radius:17px}.event-filter-options{padding-left:0}.event-filter-chip{min-height:36px;font-size:10px}.event-explorer-head h2{font-size:18px}}
+
+/* Consistent side gutters on narrow screens */
+.events-page{width:100%;padding-inline:clamp(18px,3vw,28px)}
+@media(max-width:600px){.events-page{padding:18px 18px calc(36px + env(safe-area-inset-bottom))}.events-hero{padding:18px}.event-explorer{padding:15px}.events-match{min-width:0}}
+@media(max-width:380px){.events-page{padding-inline:15px}.events-hero{padding:16px}}
