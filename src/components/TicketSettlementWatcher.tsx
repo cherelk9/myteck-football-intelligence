@@ -31,7 +31,7 @@ export default function TicketSettlementWatcher(){
     const notice={id:"ticket-won-"+newlyWon.map(t=>t.id).join("-").slice(0,150),title:newlyWon.length===1?"Un ticket est passé !":newlyWon.length+" tickets sont passés !",message:names.join(" · ")+" · Tous les pronostics de ces tickets sont validés.",kind:"result",createdAt:Date.now(),href:"/resultats"};
     window.dispatchEvent(new CustomEvent("myteck:notification",{detail:notice}));
     if("Notification"in window&&Notification.permission==="granted"){
-      try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(notice.title,{body:notice.message,icon:"/icon-192.png",tag:"myteck-ticket-won-"+newlyWon.map(t=>t.ticketId).join("-")});}catch{/* Browser push is optional. */}
+      try{const reg=await navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"});await reg.showNotification(notice.title,{body:notice.message,icon:"/icon-192.png",tag:"myteck-ticket-won-"+newlyWon.map(t=>t.ticketId).join("-")});}catch{/* Browser push is optional. */}
     }
    }catch{/* Keep the app usable if local history or results are unavailable. */}
   }
