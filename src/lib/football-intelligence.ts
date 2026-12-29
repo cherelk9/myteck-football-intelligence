@@ -253,7 +253,7 @@ const picks=(type:string)=>{
   return (leagueIndex>=0?(leagues.length-leagueIndex)*3:0)+(teams.filter(n=>famous.some(t=>n.includes(t)||t.includes(n))).length*12);
  };
  const candidates=fixtures.flatMap(f=>{
-  if(!f.prediction.available)return [];
+  if(!f.prediction.available||f.prediction.homeWin===null||f.prediction.draw===null||f.prediction.awayWin===null||f.prediction.over25===null||f.prediction.btts===null)return [];
   const p=f.prediction,o=f.odds;
   const prices=(market:string,selection:string,line:number|null)=>f.odds.bookmakerPrices.filter(x=>x.market===market&&x.scope==="full_time"&&x.selection===selection&&x.line===line);
   const choices=type==="draw"
