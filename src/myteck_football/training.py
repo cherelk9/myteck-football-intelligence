@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import argparse
 import json
-from itertools import pairwise
 from collections import defaultdict, deque
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
