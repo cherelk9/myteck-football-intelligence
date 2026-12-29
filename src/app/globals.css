@@ -453,3 +453,36 @@ html,body{max-width:100%;overflow-x:clip}
 @keyframes ticketSpark{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:.85}100%{opacity:0;transform:translateY(-42px) scale(1.4)}}
 @media(max-width:700px){.results-overview{align-items:flex-start;flex-direction:column}.results-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket-settlement-section,.results-match-section{padding:14px}.results-section-heading h3{font-size:17px}.result-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-match-trigger{padding:12px}.result-match-score{gap:6px}.result-match-score b{font-size:10px}.result-match-score strong{font-size:12px}.settled-ticket>strong{font-size:9px}}
 @media(max-width:380px){.results-metrics>div{padding:12px}.result-match-score{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px}.result-match-score b{font-size:9px}.result-match-score strong{padding:5px 6px;font-size:11px}}
+
+
+/* Recherche tolérante et micro-interactions du centre des résultats */
+.results-search{display:flex;align-items:center;gap:10px;min-height:48px;margin:4px 0 10px;padding:0 14px;border:1px solid #e1eae4;border-radius:14px;background:#fff;color:#668174;transition:border-color .2s,box-shadow .2s,transform .2s}
+.results-search:focus-within{border-color:#a8cfb8;box-shadow:0 0 0 4px #176b520d;transform:translateY(-1px)}
+.results-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#1c2b22;font:500 13px 'DM Sans',sans-serif}
+.results-search input::placeholder{color:#9aa69e}
+.results-search button{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:8px;background:#f1f6f2;color:#718379}
+.results-suggestions{display:grid;grid-template-columns:1fr;gap:7px;margin:0 0 12px;padding:11px;border:1px solid #e6eee8;border-radius:13px;background:#fbfdfb;animation:resultSuggestionIn .24s ease both}
+.results-suggestions>span{display:flex;align-items:center;gap:6px;color:#64806f;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.results-suggestions>button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid #edf2ee;border-radius:9px;background:#fff;text-align:left;transition:transform .18s,border-color .18s}
+.results-suggestions>button:hover{transform:translateY(-1px);border-color:#bdd9c8}
+.results-suggestions>button b{color:#26382e;font-size:11px}
+.results-suggestions>button small,.results-suggestions>small{color:#87948b;font-size:9px}
+.ticket-pick-status{width:22px;height:22px;display:grid;place-items:center;flex:0 0 22px;border-radius:50%;border:1px solid #e4ebe6;background:#f4f6f5;color:#9aa49d;animation:pickStatusIn .3s cubic-bezier(.2,.8,.2,1) both}
+.ticket-pick-status.won{border-color:#b8dfc7;background:#e5f5eb;color:#16835a}
+.ticket-pick-status.lost{border-color:#f1c4c7;background:#fff0f0;color:#d84c58}
+.ticket-pick{transition:background .2s,transform .2s}
+.ticket-pick:hover{background:#fbfdfb}
+@keyframes resultSuggestionIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pickStatusIn{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@media(max-width:560px){.results-suggestions>button{align-items:flex-start;flex-direction:column;gap:3px}.results-search input{font-size:12px}}
+
+
+.model-feedback-panel{display:grid;gap:14px;padding:19px;border:1px solid #dfeae3;border-radius:17px;background:linear-gradient(135deg,#fff 0%,#f5faf6 100%);animation:resultSuggestionIn .3s ease both}
+.model-feedback-panel h3{margin:5px 0 6px;color:#1b2d23;font:750 17px Manrope,sans-serif;letter-spacing:-.03em}
+.model-feedback-panel p{max-width:720px;margin:0;color:#77847b;font-size:10px;line-height:1.65}
+.model-feedback-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.model-feedback-metrics>span{display:grid;gap:4px;padding:11px;border:1px solid #e8efea;border-radius:11px;background:rgba(255,255,255,.85)}
+.model-feedback-metrics b{color:#176b52;font:800 21px Manrope,sans-serif}
+.model-feedback-metrics small{color:#87948b;font-size:9px}
+.model-feedback-note{color:#8a968e;font-size:9px;line-height:1.6}
+@media(max-width:520px){.model-feedback-panel{padding:15px}.model-feedback-metrics{gap:6px}.model-feedback-metrics>span{padding:8px}.model-feedback-metrics b{font-size:18px}.model-feedback-metrics small{font-size:8px}}
