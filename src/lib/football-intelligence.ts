@@ -252,7 +252,8 @@ const picks=(type:string)=>{
   const leagueIndex=leagues.indexOf(f.league);
   return (leagueIndex>=0?(leagues.length-leagueIndex)*3:0)+(teams.filter(n=>famous.some(t=>n.includes(t)||t.includes(n))).length*12);
  };
- return fixtures.map(f=>{
+ const candidates=fixtures.flatMap(f=>{
+  if(!f.prediction.available)return [];
   const p=f.prediction,o=f.odds;
   const prices=(market:string,selection:string,line:number|null)=>f.odds.bookmakerPrices.filter(x=>x.market===market&&x.scope==="full_time"&&x.selection===selection&&x.line===line);
   const choices=type==="draw"
@@ -277,8 +278,9 @@ const picks=(type:string)=>{
    if(probabilities.length)marketProbability=probabilities.reduce((sum,value)=>sum+value,0)/probabilities.length*100;
   }
   const edge=marketProbability===null?null:best.v-marketProbability;
-  return{fixtureId:f.id,match:f.home+" – "+f.away,league:f.league,selection:best.label,probability:best.v,odds:best.odd,bookmaker:best.bookmaker??null,bookmakerPrices:best.prices,date:f.date,marketProbability,edge,priority:priority(f)};
- }).filter(x=>{
+  return[{fixtureId:f.id,match:f.home+" – "+f.away,league:f.league,selection:best.label,probability:best.v,odds:best.odd,bookmaker:best.bookmaker??null,bookmakerPrices:best.prices,date:f.date,marketProbability,edge,priority:priority(f)}];
+ });
+ return candidates.filter(x=>{
   if(type==="safe"||type==="featured")return ["1","N","2"].includes(x.selection)&&x.probability>=64&&x.marketProbability!==null&&x.marketProbability>=55&&(x.edge??-99)>=1;
   if(type==="balanced")return ["1","N","2"].includes(x.selection)&&x.probability>=58&&x.marketProbability!==null&&(x.edge??-99)>=0;
   if(type==="draw")return x.probability>=30;
