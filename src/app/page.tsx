@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import MatchFeed from "@/components/MatchFeed";
 import "./notifications.css";
-import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, Check, ChevronRight, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined } from "lucide-react";
+import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, Check, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined } from "lucide-react";
 
 type NoticeKind = "goal" | "live" | "analysis" | "prediction" | "result" | "system";
 type Notice = { id: string; title: string; message: string; kind: NoticeKind; createdAt: number; read: boolean; href: string };
