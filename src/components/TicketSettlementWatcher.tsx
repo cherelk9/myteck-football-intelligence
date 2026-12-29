@@ -1,7 +1,8 @@
 "use client";
 import {useEffect,useState} from "react";
 import {Check, X, Sparkles, Trophy} from "lucide-react";
-import {MatchResult,TicketLedger,settleTicket} from "@/lib/result-settlement";
+import {settleTicket} from "@/lib/result-settlement";
+import type {MatchResult,TicketLedger} from "@/lib/result-settlement";
 const LEDGER="myteck-football-ticket-ledger-v1";
 const CELEBRATED="myteck-football-celebrated-tickets-v1";
 type Payload={ok:boolean;results:MatchResult[]};
@@ -41,7 +42,7 @@ export default function TicketSettlementWatcher(){
  if(!open||!winners.length)return null;
  return <div className="ticket-celebration" role="dialog" aria-live="polite" aria-label="Tickets gagnants">
   <div className="ticket-celebration-glow"/>
-  <div className="ticket-celebration-particles" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} style={{"--particle":i} as React.CSSProperties}/>)}</div>
+  <div className="ticket-celebration-particles" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} style={{left:(9+i*7.3)+"%",top:(42+(i%3)*8)+"%"}}/>)}</div>
   <button className="ticket-celebration-close" onClick={()=>setOpen(false)} aria-label="Fermer"><X size={17}/></button>
   <span className="ticket-celebration-icon"><Trophy size={25}/></span>
   <span className="ticket-celebration-kicker"><Sparkles size={13}/> VALIDATION MYTECK</span>
