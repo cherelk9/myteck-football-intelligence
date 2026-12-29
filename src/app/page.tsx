@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import MatchFeed from "@/components/MatchFeed";
 import "./notifications.css";
-import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, Check, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined, Trophy } from "lucide-react";
+import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, CalendarDays, Check, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined, Trophy } from "lucide-react";
 import TicketSettlementWatcher from "@/components/TicketSettlementWatcher";
 
 type NoticeKind = "goal" | "live" | "analysis" | "prediction" | "result" | "system";
@@ -25,6 +25,7 @@ const eventGroups = [
 
 const nav = [
   { id: "overview", label: "Vue générale", detail: "Tableau de bord", icon: Gauge },
+  { id: "matches", label: "Tous les matchs", detail: "Live, calendrier et grandes affiches", icon: CalendarDays },
   { id: "statistics", label: "Statistiques", detail: "Données et indicateurs", icon: BarChart3 },
   { id: "predictions", label: "Pronostics IA", detail: "Modèles et probabilités", icon: BrainCircuit },
   { id: "events", label: "Événements", detail: "Marchés et événements", icon: CircleDot },
@@ -124,7 +125,7 @@ export default function Home() {
 
   function goTo(id: string) {
     setSidebarOpen(false);
-    const destinations:Record<string,string>={overview:"/",statistics:"/statistiques",predictions:"/pronostics",events:"/evenements",laboratory:"/laboratoire",results:"/resultats"};
+    const destinations:Record<string,string>={overview:"/",matches:"/matchs",statistics:"/statistiques",predictions:"/pronostics",events:"/evenements",laboratory:"/laboratoire",results:"/resultats"};
     setSidebarOpen(false);
     window.location.href=destinations[id]||"/";
   }
@@ -244,6 +245,7 @@ export default function Home() {
         </section>
 
         <MatchFeed />
+        <a className="overview-space matches-entry-link" href="/matchs"><span className="overview-space-icon"><CalendarDays size={20}/></span><span><b>Voir tous les matchs</b><small>Accéder au direct, au calendrier complet et aux grandes affiches</small></span><ArrowUpRight size={17}/></a>
         <section className="overview-spaces" aria-label="Espaces de l’application">
           <a href="/statistiques" className="overview-space"><span className="overview-space-icon"><BarChart3 size={20}/></span><span><b>Statistiques</b><small>Forme, classements et indicateurs historiques</small></span><ArrowUpRight size={17}/></a>
           <a href="/pronostics" className="overview-space"><span className="overview-space-icon"><BrainCircuit size={20}/></span><span><b>Pronostics IA</b><small>Probabilités, tickets et analyses match par match</small></span><ArrowUpRight size={17}/></a>
