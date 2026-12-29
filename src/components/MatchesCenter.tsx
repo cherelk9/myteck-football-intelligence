@@ -137,7 +137,8 @@ export default function MatchesCenter() {
     const matchesLeague = league === "Tous" || fixture.league === league;
     const needle = search.trim().toLowerCase();
     const matchesSearch = !needle || [fixture.home.name, fixture.away.name, fixture.league, fixture.country].join(" ").toLowerCase().includes(needle);
-    return matchesCountry && matchesLeague && matchesSearch;
+    const matchesLevel = level === "Tous" || levelOf(fixture.league) === level;
+    return matchesCountry && matchesLeague && matchesLevel && gender === "Hommes" && matchesSearch;
   });
   const featured = upcoming.filter(isFeatured).sort((a, b) => importance(b) - importance(a) || Date.parse(a.kickoff) - Date.parse(b.kickoff)).slice(0, 6);
 
@@ -172,8 +173,16 @@ export default function MatchesCenter() {
       <section className="mc-all">
         <div className="mc-section-title"><div><span>{tab === "live" ? "SUIVI EN TEMPS RÉEL" : "CALENDRIER COMPLET"}</span><h2>{tab === "live" ? "Matchs en cours" : "Toutes les prochaines rencontres"}</h2></div><b>{filtered.length} match(s)</b></div>
         <label className="mc-search"><Search size={16}/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Rechercher un club ou un championnat…"/>{search && <button onClick={() => setSearch("")} aria-label="Effacer la recherche">×</button>}</label>
-        <div className="mc-league-filter" aria-label="Filtrer par championnat">
-          {competitions.map((item) => <button key={item} className={league === item ? "selected" : ""} onClick={() => setLeague(item)}>{item}</button>)}
+        <div className="mc-country-filter" aria-label="Choisir un pays">
+          {countries.map((item) => <button key={item} className={country === item ? "selected" : ""} onClick={() => { setCountry(item); setLeague("Tous"); }}>{item === "Tous" ? "Tous les pays" : item}</button>)}
+        </div>
+        <div className="mc-league-filter" aria-label="Choisir un championnat">
+          {competitions.map((item) => <button key={item} className={league === item ? "selected" : ""} onClick={() => setLeague(item)}>{item === "Tous" ? "Tous les championnats" : item}</button>)}
+        </div>
+        <div className="mc-category-filter" aria-label="Catégorie de compétition">
+          <button className={gender === "Hommes" ? "selected" : ""} onClick={() => setGender("Hommes")}>Hommes</button>
+          <button disabled title="Aucune source féminine n’est connectée actuellement">Femmes · source à connecter</button>
+          {["Tous", "Professionnels", "U21", "U20", "U19"].map((item) => <button key={item} className={level === item ? "selected" : ""} onClick={() => setLevel(item)}>{item === "Tous" ? "Toutes catégories" : item}</button>)}
         </div>
         {error && <p className="mc-error">{error}</p>}
         {tab === "live" && feed?.liveFeedStatus !== "available" && live.length === 0 && (
