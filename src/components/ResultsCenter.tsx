@@ -18,6 +18,7 @@ export default function ResultsCenter(){
  const [expanded,setExpanded]=useState<string>("");
  async function load(){
   setBusy(true);
+  try{setLedger(JSON.parse(localStorage.getItem(LEDGER)||"[]") as TicketLedger[]);setModelPredictions(JSON.parse(localStorage.getItem(MODEL_LEDGER)||"[]") as TicketLedger[]);}catch{setLedger([]);setModelPredictions([]);}
   try{
    const [response]=await Promise.all([fetch("/api/football/results",{cache:"no-store"})]);
    const json=await response.json() as Payload;
