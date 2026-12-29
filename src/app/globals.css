@@ -486,3 +486,13 @@ html,body{max-width:100%;overflow-x:clip}
 .model-feedback-metrics small{color:#87948b;font-size:9px}
 .model-feedback-note{color:#8a968e;font-size:9px;line-height:1.6}
 @media(max-width:520px){.model-feedback-panel{padding:15px}.model-feedback-metrics{gap:6px}.model-feedback-metrics>span{padding:8px}.model-feedback-metrics b{font-size:18px}.model-feedback-metrics small{font-size:8px}}
+
+/* Full competition coverage and searchable match-by-match predictions */
+.prediction-search{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 12px;margin:4px 0 9px;border:1px solid #e1e9e4;border-radius:11px;background:#fff;color:#718078}
+.prediction-search>span{font-size:21px;line-height:1}
+.prediction-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#1d3829;font-size:12px}
+.prediction-search input::placeholder{color:#9aa59e}
+.prediction-search button{border:0;background:transparent;color:#176b4a;font-size:10px;font-weight:750}
+.prediction-show-more{display:block;width:100%;padding:12px;margin:8px 0 18px;border:1px solid #cbded1;border-radius:10px;background:#f5faf6;color:#176b4a;font-size:11px;font-weight:800}
+.prediction-filter{scrollbar-width:thin;scrollbar-color:#cbded1 transparent;-webkit-overflow-scrolling:touch}
+.prediction-filter button{flex:0 0 auto}

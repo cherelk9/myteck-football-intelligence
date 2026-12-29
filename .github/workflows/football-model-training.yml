@@ -1,0 +1,41 @@
+name: Football model research training
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/train_football_models.py"
+      - "tests/test_model_features.py"
+      - ".github/workflows/football-model-training.yml"
+      - "pyproject.toml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: football-model-research
+  cancel-in-progress: true
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install research dependencies
+        run: pip install -e ".[dev,boosting]"
+      - name: Verify no pre-match feature leakage
+        run: pytest tests/test_model_features.py
+      - name: Train and evaluate research models
+        run: python -m myteck_football.training --output-dir model-artifacts
+      - name: Upload model artifacts and evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: myteck-football-research-models
+          path: model-artifacts/
+          retention-days: 30
