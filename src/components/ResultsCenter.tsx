@@ -29,7 +29,7 @@ export default function ResultsCenter(){
   finally{setBusy(false);}
  }
  useEffect(()=>{void load();},[]);
- const resultMap=useMemo(()=>new Map((payload?.results||[]).map(r=>[r.id,r])),[payload]);
+ const resultMap=useMemo(()=>new Map<string,MatchResult>((payload?.results||[]).map(r=>[r.id,r] as const)),[payload]);
  const ticketStates=useMemo(()=>ledger.map(ticket=>({ticket,status:settleTicket(ticket,resultMap)})),[ledger,resultMap]);
  const predictionsByMatch=useMemo(()=>{
   const map=new Map<string,{ticketName:string;pick:TicketLedger["picks"][number];verdict:"won"|"lost"|"pending"}[]>();
