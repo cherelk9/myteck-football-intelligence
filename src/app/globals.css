@@ -496,3 +496,10 @@ html,body{max-width:100%;overflow-x:clip}
 .prediction-show-more{display:block;width:100%;padding:12px;margin:8px 0 18px;border:1px solid #cbded1;border-radius:10px;background:#f5faf6;color:#176b4a;font-size:11px;font-weight:800}
 .prediction-filter{scrollbar-width:thin;scrollbar-color:#cbded1 transparent;-webkit-overflow-scrolling:touch}
 .prediction-filter button{flex:0 0 auto}
+
+/* Country -> competition -> category filters and ticket modes */
+.country-competition-filter,.category-filter,.ticket-mode-filter{display:flex;gap:7px;overflow-x:auto;padding:4px 0 7px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.country-competition-filter button,.category-filter button,.ticket-mode-filter button{flex:0 0 auto;padding:8px 11px;border:1px solid #e1e9e4;border-radius:9px;background:#fff;color:#738078;font-size:10px;font-weight:700;white-space:nowrap}
+.country-competition-filter button.active,.category-filter button.active,.ticket-mode-filter button.active{border-color:#b7d7c3;background:#e8f3ee;color:#176b52;font-weight:850}
+.category-filter button:disabled{opacity:.55;cursor:not-allowed;background:#f5f6f5}
+.ticket-mode-filter{margin:8px 0 12px}
