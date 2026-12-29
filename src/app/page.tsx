@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import IntelligenceDashboard from "@/components/IntelligenceDashboard";
 import MatchFeed from "@/components/MatchFeed";
 import "./notifications.css";
-import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, Check, ChevronRight, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined } from "lucide-react";
+import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, Check, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined } from "lucide-react";
 
 type NoticeKind = "goal" | "live" | "analysis" | "prediction" | "result" | "system";
 type Notice = { id: string; title: string; message: string; kind: NoticeKind; createdAt: number; read: boolean; href: string };
@@ -23,8 +21,6 @@ const eventGroups = [
   { title: "Jeu collectif", icon: Waves, items: ["Possession", "Passes réussies", "Duels", "Attaques dangereuses"] },
   { title: "Joueurs", icon: Activity, items: ["Buteur potentiel", "Tirs par joueur", "Passe décisive", "Carton joueur"] },
 ];
-
-const eventMarket: Record<string,string> = {"1N2":"1n2","Score exact":"score-exact","Buts par équipe":"buts-equipe","Mi-temps / fin de match":"mi-temps","Total corners":"corners-total","Corners par équipe":"corners-equipe","1re mi-temps":"corners-1ere","2e mi-temps":"corners-2e","Tirs totaux":"tirs","Tirs cadrés":"tirs-cadres","Occasions franches":"occasions","Expected Goals":"xg","Cartons jaunes":"jaunes","Cartons rouges":"rouges","Fautes":"fautes","Hors-jeu":"hors-jeu","Possession":"possession","Passes réussies":"passes","Duels":"duels","Attaques dangereuses":"attaques","Buteur potentiel":"buteur","Tirs par joueur":"tirs-joueur","Passe décisive":"passe-decisive","Carton joueur":"carton-joueur"};
 
 const nav = [
   { id: "overview", label: "Vue générale", detail: "Tableau de bord", icon: Gauge },
@@ -126,9 +122,9 @@ export default function Home() {
 
   function goTo(id: string) {
     setSidebarOpen(false);
-    if (id === "laboratory") { window.location.href = "/laboratoire"; return; }
-    setActiveSection(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const destinations:Record<string,string>={overview:"/",statistics:"/statistiques",predictions:"/pronostics",events:"/evenements",laboratory:"/laboratoire"};
+    setSidebarOpen(false);
+    window.location.href=destinations[id]||"/";
   }
   function saveRead(next: Notice[]) {
     setNotifications(next);
@@ -245,16 +241,11 @@ export default function Home() {
         </section>
 
         <MatchFeed />
-        <IntelligenceDashboard />
-
-        <section className="section" id="events">
-          <div className="section-heading"><div><div className="eyebrow">COUVERTURE DU MOTEUR</div><h2>Événements analysés</h2><p>Une architecture multi-événements, du résultat aux statistiques individuelles.</p></div><a className="text-link" href="/laboratoire">Ouvrir le laboratoire <ArrowUpRight size={15}/></a></div>
-          <div className="event-grid">{eventGroups.map((group) => { const Icon = group.icon; return <article className="event-card" key={group.title}><Link className="event-card-title event-card-title-link" href={"/evenements?market="+eventMarket[group.items[0]]}><span><Icon size={18}/></span><b>{group.title}</b><ChevronRight size={16}/></Link><div className="event-pills">{group.items.map((item) => <Link className="event-pill" href={"/evenements?market="+eventMarket[item]} key={item}>{item}</Link>)}</div></article>; })}</div>
-        </section>
-
-        <section className="section" id="laboratory">
-          <div className="section-heading"><div><div className="eyebrow">APPRENTISSAGE & QUALITÉ</div><h2>Laboratoire ML</h2><p>Teste des scénarios personnalisés et consulte les probabilités, les limites des données et les raisons de chaque verdict.</p></div><a className="text-link" href="/laboratoire">Accéder au simulateur <ArrowUpRight size={15}/></a></div>
-          <div className="laboratory-panel"><div className="lab-icon"><BrainCircuit size={22}/></div><div><b>Simulateur événementiel</b><p>Évalue plusieurs matchs, du 1N2 au score exact et aux statistiques d’équipe. Les événements non documentés sont signalés comme indisponibles.</p></div><a className="text-link" href="/laboratoire">Ouvrir <ArrowUpRight size={14}/></a></div>
+        <section className="overview-spaces" aria-label="Espaces de l’application">
+          <a href="/statistiques" className="overview-space"><span className="overview-space-icon"><BarChart3 size={20}/></span><span><b>Statistiques</b><small>Forme, classements et indicateurs historiques</small></span><ArrowUpRight size={17}/></a>
+          <a href="/pronostics" className="overview-space"><span className="overview-space-icon"><BrainCircuit size={20}/></span><span><b>Pronostics IA</b><small>Probabilités, tickets et analyses match par match</small></span><ArrowUpRight size={17}/></a>
+          <a href="/evenements" className="overview-space"><span className="overview-space-icon"><CircleDot size={20}/></span><span><b>Événements</b><small>Explore les marchés et les statistiques disponibles</small></span><ArrowUpRight size={17}/></a>
+          <a href="/laboratoire" className="overview-space"><span className="overview-space-icon"><ChartNoAxesCombined size={20}/></span><span><b>Laboratoire ML</b><small>Simulations, scénarios et qualité des modèles</small></span><ArrowUpRight size={17}/></a>
         </section>
         <footer><span>© {new Date().getFullYear()} MYTECK FOOTBALL INTELLIGENCE</span><span>Des données vérifiées. Des modèles évalués. Aucune certitude artificielle.</span></footer>
       </div>
