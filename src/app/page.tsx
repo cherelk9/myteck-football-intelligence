@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import MatchFeed from "@/components/MatchFeed";
 import "./notifications.css";
-import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, Check, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined } from "lucide-react";
+import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, Check, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined, Trophy } from "lucide-react";
+import TicketSettlementWatcher from "@/components/TicketSettlementWatcher";
 
 type NoticeKind = "goal" | "live" | "analysis" | "prediction" | "result" | "system";
 type Notice = { id: string; title: string; message: string; kind: NoticeKind; createdAt: number; read: boolean; href: string };
@@ -27,6 +28,7 @@ const nav = [
   { id: "statistics", label: "Statistiques", detail: "Données et indicateurs", icon: BarChart3 },
   { id: "predictions", label: "Pronostics IA", detail: "Modèles et probabilités", icon: BrainCircuit },
   { id: "events", label: "Événements", detail: "Marchés et événements", icon: CircleDot },
+  { id: "results", label: "Résultats", detail: "Scores et tickets validés", icon: Trophy },
   { id: "laboratory", label: "Laboratoire ML", detail: "Apprentissage et validation", icon: ChartNoAxesCombined },
 ];
 
@@ -122,7 +124,7 @@ export default function Home() {
 
   function goTo(id: string) {
     setSidebarOpen(false);
-    const destinations:Record<string,string>={overview:"/",statistics:"/statistiques",predictions:"/pronostics",events:"/evenements",laboratory:"/laboratoire"};
+    const destinations:Record<string,string>={overview:"/",statistics:"/statistiques",predictions:"/pronostics",events:"/evenements",laboratory:"/laboratoire",results:"/resultats"};
     setSidebarOpen(false);
     window.location.href=destinations[id]||"/";
   }
@@ -168,11 +170,12 @@ export default function Home() {
 
   return (
     <main className="shell">
+      <TicketSettlementWatcher/>
       <header className="topbar">
         <button className="menu-toggle" aria-label="Ouvrir le menu" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)}><Menu size={19}/></button>
         <a className="brand" href="#overview" onClick={(event) => { event.preventDefault(); goTo("overview"); }}><span className="brand-logo"><Activity size={20}/></span><span className="brand-wordmark"><strong>MYTECK</strong><b>FOOTBALL</b><small>INTELLIGENCE</small></span></a>
         <nav className="top-nav" aria-label="Navigation principale">
-          {nav.slice(0, 4).map((item) => <button key={item.id} onClick={() => goTo(item.id)}>{item.label}</button>)}
+          {nav.slice(0, 5).map((item) => <button key={item.id} onClick={() => goTo(item.id)}>{item.label}</button>)}
         </nav>
         <div className="topbar-tools">
           <span className="profile-presence" title="Interface disponible"><i/></span>
@@ -245,6 +248,7 @@ export default function Home() {
           <a href="/statistiques" className="overview-space"><span className="overview-space-icon"><BarChart3 size={20}/></span><span><b>Statistiques</b><small>Forme, classements et indicateurs historiques</small></span><ArrowUpRight size={17}/></a>
           <a href="/pronostics" className="overview-space"><span className="overview-space-icon"><BrainCircuit size={20}/></span><span><b>Pronostics IA</b><small>Probabilités, tickets et analyses match par match</small></span><ArrowUpRight size={17}/></a>
           <a href="/evenements" className="overview-space"><span className="overview-space-icon"><CircleDot size={20}/></span><span><b>Événements</b><small>Explore les marchés et les statistiques disponibles</small></span><ArrowUpRight size={17}/></a>
+          <a href="/resultats" className="overview-space"><span className="overview-space-icon"><Trophy size={20}/></span><span><b>Résultats</b><small>Scores, pronostics réussis et bilan des tickets</small></span><ArrowUpRight size={17}/></a>
           <a href="/laboratoire" className="overview-space"><span className="overview-space-icon"><ChartNoAxesCombined size={20}/></span><span><b>Laboratoire ML</b><small>Simulations, scénarios et qualité des modèles</small></span><ArrowUpRight size={17}/></a>
         </section>
         <footer><span>© {new Date().getFullYear()} MYTECK FOOTBALL INTELLIGENCE</span><span>Des données vérifiées. Des modèles évalués. Aucune certitude artificielle.</span></footer>
