@@ -396,3 +396,60 @@ html,body{max-width:100%;overflow-x:clip}
  .independent-space .bankroll-panel{padding:12px}
  .independent-space .bankroll-summary{grid-template-columns:1fr 1fr}
 }
+
+/* Results centre */
+.results-center{display:grid;gap:24px;min-width:0}
+.results-overview{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.results-overview-copy{min-width:0}.results-overview-copy h2{margin:6px 0;color:var(--ink);font:800 clamp(22px,3vw,29px) Manrope,sans-serif;letter-spacing:-.04em}
+.results-overview-copy p{max-width:680px;margin:0;color:#748092;font-size:12px;line-height:1.7}
+.results-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.results-metrics>div{display:grid;gap:7px;min-width:0;padding:15px;border:1px solid #e5ece7;border-radius:14px;background:#fff}
+.results-metrics small{color:#829087;font-size:10px}.results-metrics b{color:#1c3328;font:800 23px Manrope,sans-serif}
+.result-green{color:#16835a!important}.result-red{color:#d84c58!important}
+.ticket-settlement-section,.results-match-section{min-width:0;padding:19px;border:1px solid #e5ece7;border-radius:18px;background:#fff}
+.results-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:15px}
+.results-section-heading h3{margin:5px 0 0;color:var(--ink);font:750 19px Manrope,sans-serif;letter-spacing:-.035em}
+.results-section-heading>span{color:#87938b;font-size:10px;white-space:nowrap}
+.settled-ticket-list{display:grid;gap:9px}
+.settled-ticket{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid #e8eeea;border-radius:13px;background:#fbfcfb}
+.settled-ticket-symbol{width:35px;height:35px;display:grid;place-items:center;flex:0 0 35px;border-radius:11px;background:#edf2ee;color:#87938b}
+.settled-ticket.won .settled-ticket-symbol{background:#e6f4ec;color:#16835a}.settled-ticket.lost .settled-ticket-symbol{background:#fff0f0;color:#d84c58}
+.settled-ticket-copy{display:grid;gap:3px;flex:1;min-width:0}.settled-ticket-copy b{color:#1d2d25;font-size:12px}.settled-ticket-copy small,.settled-ticket-copy span{color:#87938b;font-size:9px;line-height:1.45}
+.settled-ticket>strong{font-size:10px;color:#87938b;white-space:nowrap}.settled-ticket.won>strong{color:#16835a}.settled-ticket.lost>strong{color:#d84c58}
+.results-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.results-filters::-webkit-scrollbar{display:none}
+.results-filters button{flex:0 0 auto;padding:8px 11px;border:1px solid #e6ece8;border-radius:10px;background:#f7f9f7;color:#69776f;font-size:10px}.results-filters button.active{border-color:#b9d8c5;background:#e8f3ee;color:#176b52;font-weight:800}
+.results-match-list{display:grid;gap:9px}
+.result-match-card{overflow:hidden;border:1px solid #e6ece8;border-radius:14px;background:#fff;transition:border-color .18s}
+.result-match-card.expanded{border-color:#c4ddce}
+.result-match-trigger{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border:0;background:transparent;text-align:left}
+.result-match-main{display:grid;gap:6px;flex:1;min-width:0}.result-match-main>small{color:#87938b;font-size:9px}
+.result-match-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.result-match-score b{overflow:hidden;color:#202b36;font-size:12px;text-overflow:ellipsis;white-space:nowrap}.result-match-score b:last-child{text-align:right}
+.result-match-score strong{padding:6px 9px;border-radius:8px;background:#f0f4f1;color:#1b3327;font:800 14px Manrope,sans-serif;white-space:nowrap}
+.result-match-main>span{color:#9aa39d;font-size:9px}
+.result-status-dot{width:29px;height:29px;display:grid;place-items:center;flex:0 0 29px;border-radius:50%;background:#f0f3f1;color:#8b9890}
+.result-status-dot.won{background:#e4f4eb;color:#16835a}.result-status-dot.lost{background:#fff0f0;color:#d84c58}
+.result-match-details{display:grid;gap:14px;padding:0 14px 15px;border-top:1px solid #edf1ee}
+.result-pick-list{display:grid;gap:7px;padding-top:12px}.result-pick-list>b{color:#25352c;font-size:11px}
+.result-pick-line{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;background:#f7f9f7}.result-pick-line>span{color:#26382e;font-size:10px;font-weight:800}.result-pick-line>small{flex:1;color:#89948d;font-size:9px}.result-pick-line>strong{font-size:9px;color:#87938b}.result-pick-line.won>strong{color:#16835a}.result-pick-line.lost>strong{color:#d84c58}
+.result-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.result-stats-grid>div{display:grid;gap:5px;padding:9px;border-radius:9px;background:#f7f9f7;min-width:0}.result-stats-grid small{color:#87938b;font-size:8px}.result-stats-grid b{color:#29392f;font-size:10px}
+.result-no-prediction{margin:12px 0 0;color:#849087;font-size:10px;line-height:1.6}
+.results-empty{display:grid;justify-items:center;gap:8px;padding:28px 16px;border:1px dashed #dce7df;border-radius:13px;color:#7b8a80;text-align:center}.results-empty>svg{color:var(--accent)}.results-empty b{color:#27392e;font-size:12px}.results-empty p{max-width:420px;margin:0;color:#87938b;font-size:10px;line-height:1.6}
+.results-source-note{display:flex;align-items:flex-start;gap:7px;margin:14px 0 0;color:#89958d;font-size:9px;line-height:1.6}.results-source-note svg{flex:0 0 auto;color:var(--accent)}
+/* Soft, one-time ticket success moment */
+.ticket-celebration{position:fixed;z-index:1500;left:50%;top:50%;width:min(360px,calc(100vw - 34px));padding:27px 23px 23px;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:9px;overflow:hidden;border:1px solid #d5e9dc;border-radius:22px;background:rgba(255,255,255,.97);box-shadow:0 24px 90px rgba(20,55,37,.2);text-align:center;animation:ticketCelebrationIn .55s cubic-bezier(.2,.8,.2,1) both;backdrop-filter:blur(18px)}
+.ticket-celebration-glow{position:absolute;inset:-80px auto auto 50%;width:230px;height:180px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#dff3e7 0,rgba(223,243,231,0) 70%);pointer-events:none}
+.ticket-celebration-close{position:absolute;top:10px;right:10px;width:29px;height:29px;display:grid;place-items:center;border:0;border-radius:9px;background:#f2f7f3;color:#688071}
+.ticket-celebration-icon{position:relative;width:58px;height:58px;display:grid;place-items:center;border:1px solid #cfe5d7;border-radius:18px;background:#e8f5ed;color:#16835a;animation:ticketTrophyFloat 2.8s ease-in-out infinite}
+.ticket-celebration-kicker{display:flex;align-items:center;gap:6px;color:#16835a;font-size:9px;font-weight:850;letter-spacing:.15em}
+.ticket-celebration h2{position:relative;margin:2px 0;color:#172b20;font:800 22px Manrope,sans-serif;letter-spacing:-.045em}
+.ticket-celebration p{position:relative;margin:0;color:#738279;font-size:11px;line-height:1.6}
+.ticket-celebration-check{display:flex;align-items:center;gap:6px;margin-top:5px;padding:8px 11px;border-radius:99px;background:#edf7f0;color:#16835a;font-size:9px;font-weight:800}
+.ticket-celebration-particles{position:absolute;inset:0;pointer-events:none}
+.ticket-celebration-particles i{position:absolute;left:calc(50% + (var(--particle) - 6)*18px);top:50%;width:5px;height:5px;border-radius:50%;background:#79bf96;opacity:0;animation:ticketSpark 1.5s ease-out .15s both}
+@keyframes ticketCelebrationIn{from{opacity:0;transform:translate(-50%,-46%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes ticketTrophyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ticketSpark{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:.85}100%{opacity:0;transform:translate(calc((var(--particle) - 6)*7px),calc(((var(--particle) % 3) - 1)*-48px)) scale(1.4)}}
+@media(max-width:700px){.results-overview{align-items:flex-start;flex-direction:column}.results-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket-settlement-section,.results-match-section{padding:14px}.results-section-heading h3{font-size:17px}.result-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-match-trigger{padding:12px}.result-match-score{gap:6px}.result-match-score b{font-size:10px}.result-match-score strong{font-size:12px}.settled-ticket>strong{font-size:9px}}
+@media(max-width:380px){.results-metrics>div{padding:12px}.result-match-score{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px}.result-match-score b{font-size:9px}.result-match-score strong{padding:5px 6px;font-size:11px}}
