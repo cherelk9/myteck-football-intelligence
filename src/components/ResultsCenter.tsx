@@ -33,7 +33,7 @@ export default function ResultsCenter(){
  const ticketStates=useMemo(()=>ledger.map(ticket=>({ticket,status:settleTicket(ticket,resultMap)})),[ledger,resultMap]);
  const predictionsByMatch=useMemo(()=>{
   const map=new Map<string,{ticketName:string;pick:TicketLedger["picks"][number];verdict:"won"|"lost"|"pending"}[]>();
-  for(const ticket of [...ledger,...modelPredictions])for(const pick of ticket.picks){const list=map.get(pick.fixtureId)||[];list.push({ticketName:ticket.ticketName,pick,verdict:settlePick(pick,resultMap.get(pick.fixtureId))});map.set(pick.fixtureId,list);}
+  for(const ticket of [...ledger,...modelPredictions])for(const pick of ticket.picks){const list=map.get(pick.fixtureId)||[];const existing=list.find(entry=>entry.pick.selection===pick.selection);if(existing){if(!existing.ticketName.includes(ticket.ticketName))existing.ticketName+=" · "+ticket.ticketName;}else list.push({ticketName:ticket.ticketName,pick,verdict:settlePick(pick,resultMap.get(pick.fixtureId))});map.set(pick.fixtureId,list);}
   return map;
  },[ledger,modelPredictions,resultMap]);
  const counts=useMemo(()=>({all:payload?.results.length||0,predicted:(payload?.results||[]).filter(r=>predictionsByMatch.has(r.id)).length,won:[...predictionsByMatch.values()].filter(v=>v.length>0&&v.every(x=>x.verdict==="won")).length,lost:[...predictionsByMatch.values()].filter(v=>v.some(x=>x.verdict==="lost")).length}),[payload,predictionsByMatch]);
