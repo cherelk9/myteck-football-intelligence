@@ -188,9 +188,9 @@ def train(output_dir: Path, minimum_rows: int = 20_000) -> dict[str, Any]:
     features, target, dates = build_pre_match_features(data)
     if len(features) < minimum_rows:
         raise ValueError(f"Only {len(features)} usable rows; refusing to train below {minimum_rows}.")
-    unique_dates = np.sort(dates.unique())
-    train_cut = unique_dates[int(len(unique_dates) * 0.70)]
-    validation_cut = unique_dates[int(len(unique_dates) * 0.85)]
+    unique_dates = dates.drop_duplicates().sort_values().reset_index(drop=True)
+    train_cut = unique_dates.iloc[int(len(unique_dates) * 0.70)]
+    validation_cut = unique_dates.iloc[int(len(unique_dates) * 0.85)]
     train_mask = dates < train_cut
     validation_mask = (dates >= train_cut) & (dates < validation_cut)
     test_mask = dates >= validation_cut
