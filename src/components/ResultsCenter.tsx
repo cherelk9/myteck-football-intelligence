@@ -1,14 +1,14 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import {Check,Clock3,RefreshCw,Trophy,X,Target,Flag,Activity,ShieldCheck} from "lucide-react";
-import {MatchResult,TicketLedger,settlePick,settleTicket} from "@/lib/result-settlement";
-const LEDGER="myteck-football-ticket-ledger-v1";
+import {settlePick,settleTicket} from "@/lib/result-settlement";\nimport type {MatchResult,TicketLedger} from "@/lib/result-settlement";
+const LEDGER="myteck-football-ticket-ledger-v1";\nconst MODEL_LEDGER="myteck-football-match-predictions-v1";
 type Payload={ok:boolean;generatedAt:string;completedMatches:number;results:MatchResult[];provider:string};
 const dateLabel=(value:string)=>new Date(value+"T12:00:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"});
 const verdictLabel=(v:"won"|"lost"|"pending")=>v==="won"?"Réussi":v==="lost"?"Manqué":"En attente";
 export default function ResultsCenter(){
  const [payload,setPayload]=useState<Payload|null>(null);
- const [ledger,setLedger]=useState<TicketLedger[]>([]);
+ const [ledger,setLedger]=useState<TicketLedger[]>([]);\n const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState("");
  const [filter,setFilter]=useState<"all"|"predicted"|"won"|"lost">("all");
@@ -20,7 +20,7 @@ export default function ResultsCenter(){
    const json=await response.json() as Payload;
    if(!response.ok||!json.ok)throw new Error("Flux de résultats indisponible.");
    setPayload(json);setError("");
-   try{setLedger(JSON.parse(localStorage.getItem(LEDGER)||"[]") as TicketLedger[]);}catch{setLedger([]);}
+   try{setLedger(JSON.parse(localStorage.getItem(LEDGER)||"[]") as TicketLedger[]);setModelPredictions(JSON.parse(localStorage.getItem(MODEL_LEDGER)||"[]") as TicketLedger[]);}catch{setLedger([]);setModelPredictions([]);}
   }catch(e){setError(e instanceof Error?e.message:"Impossible de charger les résultats.");}
   finally{setBusy(false);}
  }
@@ -29,7 +29,7 @@ export default function ResultsCenter(){
  const ticketStates=useMemo(()=>ledger.map(ticket=>({ticket,status:settleTicket(ticket,resultMap)})),[ledger,resultMap]);
  const predictionsByMatch=useMemo(()=>{
   const map=new Map<string,{ticketName:string;pick:TicketLedger["picks"][number];verdict:"won"|"lost"|"pending"}[]>();
-  for(const ticket of ledger)for(const pick of ticket.picks){const list=map.get(pick.fixtureId)||[];list.push({ticketName:ticket.ticketName,pick,verdict:settlePick(pick,resultMap.get(pick.fixtureId))});map.set(pick.fixtureId,list);}
+  for(const ticket of [...ledger,...modelPredictions])for(const pick of ticket.picks){const list=map.get(pick.fixtureId)||[];list.push({ticketName:ticket.ticketName,pick,verdict:settlePick(pick,resultMap.get(pick.fixtureId))});map.set(pick.fixtureId,list);}
   return map;
  },[ledger,resultMap]);
  const counts=useMemo(()=>({all:payload?.results.length||0,predicted:(payload?.results||[]).filter(r=>predictionsByMatch.has(r.id)).length,won:[...predictionsByMatch.values()].filter(v=>v.length>0&&v.every(x=>x.verdict==="won")).length,lost:[...predictionsByMatch.values()].filter(v=>v.some(x=>x.verdict==="lost")).length}),[payload,predictionsByMatch]);
@@ -76,7 +76,7 @@ export default function ResultsCenter(){
      const stats=[["Corners",result.stats.homeCorners,result.stats.awayCorners],["Tirs",result.stats.homeShots,result.stats.awayShots],["Tirs cadrés",result.stats.homeShotsOnTarget,result.stats.awayShotsOnTarget],["Cartons jaunes",result.stats.homeYellow,result.stats.awayYellow],["Cartons rouges",result.stats.homeRed,result.stats.awayRed],["Fautes",result.stats.homeFouls,result.stats.awayFouls],["Hors-jeu",result.stats.homeOffsides,result.stats.awayOffsides]] as const;
      return <article className={"result-match-card "+(isOpen?"expanded":"")} key={result.id}>
       <button className="result-match-trigger" onClick={()=>setExpanded(isOpen?"":result.id)} aria-expanded={isOpen}>
-       <div className="result-match-main"><small>{result.league} · {dateLabel(result.date)}</small><div className="result-match-score"><b>{result.home}</b><strong>{result.homeGoals} – {result.awayGoals}</strong><b>{result.away}</b></div><span>{picks.length?picks.length+" événement(s) pronostiqué(s)": "Aucun pronostic archivé sur cet appareil"}</span></div>
+       <div className="result-match-main"><small>{result.league} · {dateLabel(result.date)}</small><div className="result-match-score"><b>{result.home}</b><strong>{result.homeGoals} – {result.awayGoals}</strong><b>{result.away}</b></div><span>{picks.length?picks.filter(p=>p.verdict==="won").length+"/"+picks.length+" événement(s) validé(s)": "Aucun pronostic archivé sur cet appareil"}</span></div>
        {status!=="none"&&<span className={"result-status-dot "+status} aria-label={status==="won"?"Pronostic réussi":status==="lost"?"Pronostic manqué":"En attente"}>{status==="won"?<Check size={14}/>:status==="lost"?<X size={14}/>:<Clock3 size={13}/>}</span>}
       </button>
       {isOpen&&<div className="result-match-details">
