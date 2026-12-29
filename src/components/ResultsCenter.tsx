@@ -4,7 +4,7 @@ import {Check,Clock3,RefreshCw,X,Target,Activity,ShieldCheck,Search,Sparkles} fr
 import {settlePick,settleTicket} from "@/lib/result-settlement";
 import type {MatchResult,TicketLedger} from "@/lib/result-settlement";
 const LEDGER="myteck-football-ticket-ledger-v1";
-const MODEL_LEDGER="myteck-football-match-predictions-v1";
+const MODEL_LEDGER="myteck-football-match-predictions-v1";\nconst FEEDBACK_LEDGER="myteck-football-model-feedback-v1";\ntype FeedbackExample={fixtureId:string;match:string;league:string;features?:Record<string,unknown>;predicted:"1"|"N"|"2";actual:"1"|"N"|"2";correct:boolean;homeGoals:number;awayGoals:number;observedAt:string};
 type Payload={ok:boolean;generatedAt:string;completedMatches:number;results:MatchResult[];provider:string};
 const dateLabel=(value:string)=>new Date(value+"T12:00:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"});
 const verdictLabel=(v:"won"|"lost"|"pending")=>v==="won"?"Réussi":v==="lost"?"Manqué":"En attente";
@@ -15,7 +15,7 @@ function matchScore(query:string,result:MatchResult){const q=normalizeSearch(que
 \nexport default function ResultsCenter(){
  const [payload,setPayload]=useState<Payload|null>(null);
  const [ledger,setLedger]=useState<TicketLedger[]>([]);
- const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);
+ const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);\n const [feedback,setFeedback]=useState<FeedbackExample[]>([]);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState("");
  const [filter,setFilter]=useState<"all"|"predicted"|"won"|"lost">("all");\n const [search,setSearch]=useState("");
@@ -34,6 +34,7 @@ function matchScore(query:string,result:MatchResult){const q=normalizeSearch(que
  }
  useEffect(()=>{void load();},[]);
  const resultMap=useMemo(()=>new Map<string,MatchResult>((payload?.results||[]).map(r=>[r.id,r] as const)),[payload]);
+ useEffect(()=>{if(!payload)return;try{const previous=JSON.parse(localStorage.getItem(FEEDBACK_LEDGER)||"[]") as FeedbackExample[];const byId=new Map(previous.map(example=>[example.fixtureId,example] as const));for(const ticket of modelPredictions){for(const pick of ticket.picks){const result=resultMap.get(pick.fixtureId);if(!result)continue;const actual: "1"|"N"|"2"=result.homeGoals>result.awayGoals?"1":result.homeGoals===result.awayGoals?"N":"2";if(!["1","N","2"].includes(pick.selection))continue;byId.set(pick.fixtureId,{fixtureId:pick.fixtureId,match:pick.match,league:pick.league,features:ticket.features,predicted:pick.selection as "1"|"N"|"2",actual,correct:pick.selection===actual,homeGoals:result.homeGoals,awayGoals:result.awayGoals,observedAt:new Date().toISOString()});}}const next=[...byId.values()].slice(-1200);localStorage.setItem(FEEDBACK_LEDGER,JSON.stringify(next));setFeedback(next);}catch{/* Feedback history stays optional and local. */}},[payload,modelPredictions,resultMap]);
  const ticketStates=useMemo(()=>ledger.map(ticket=>({ticket,status:settleTicket(ticket,resultMap)})),[ledger,resultMap]);
  const predictionsByMatch=useMemo(()=>{
   const map=new Map<string,{ticketName:string;pick:TicketLedger["picks"][number];verdict:"won"|"lost"|"pending"}[]>();
@@ -62,6 +63,7 @@ function matchScore(query:string,result:MatchResult){const q=normalizeSearch(que
    <div><small>Pronostics réussis</small><b className="result-green">{counts.won}</b></div>
    <div><small>Pronostics manqués</small><b className="result-red">{counts.lost}</b></div>
   </div>
+  <section className="model-feedback-panel"><div><span className="eyebrow">BOUCLE DE RETOUR DU MODÈLE</span><h3>Apprentissage à partir des résultats</h3><p>Les prédictions 1N2 archivées sont rapprochées des scores réels avec leur contexte pré-match (probabilités, Elo, forme et échantillon disponible).</p></div><div className="model-feedback-metrics"><span><b>{feedback.length}</b><small>observations enregistrées</small></span><span><b>{feedback.length?Math.round(feedback.filter(x=>x.correct).length/feedback.length*100):"—"}{feedback.length?" %":""}</b><small>réussite 1N2 observée</small></span><span><b>{feedback.filter(x=>!x.correct).length}</b><small>échecs à analyser</small></span></div><small className="model-feedback-note">Mémoire locale à cet appareil : ces exemples servent au suivi et à l’évaluation. Ils ne modifient pas encore les paramètres Elo/Poisson ni les probabilités publiées. Une mémoire d’entraînement partagée et persistante nécessite un stockage serveur durable.</small></section>
   <section className="ticket-settlement-section">
    <div className="results-section-heading"><div><span className="eyebrow">BILAN DES COMBINAISONS</span><h3>Validation des tickets</h3></div><span>{ticketStates.length} tickets enregistrés</span></div>
    {ticketStates.length? <div className="settled-ticket-list">{ticketStates.slice().reverse().map(({ticket,status})=><article className={"settled-ticket "+status} key={ticket.id}>
