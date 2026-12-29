@@ -18,7 +18,7 @@ export default function IntelligenceLoading({ compact = false }: { compact?: boo
           <div className="intelligence-loading-list">{[0,1,2].map((n)=><div className="intelligence-loading-row" key={n}><i/><span><b/><small/></span><em/></div>)}</div>
         </div>
       </div>
-      <div className="intelligence-loading-foot"><span className="intelligence-loading-pulse"/> Collecte, organisation et calcul en cours — les données apparaîtront dès qu'elles seront prêtes.</div>
+      <div className="intelligence-loading-foot"><span className="intelligence-loading-pulse"/> Collecte, organisation et calcul en cours — les données apparaîtront dès qu&apos;elles seront prêtes.</div>
     </section>
   );
 }
