@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
-import {Check,Clock3,RefreshCw,Trophy,X,Target,Flag,Activity,ShieldCheck} from "lucide-react";
+import {Check,Clock3,RefreshCw,X,Target,Activity,ShieldCheck} from "lucide-react";
 import {settlePick,settleTicket} from "@/lib/result-settlement";
 import type {MatchResult,TicketLedger} from "@/lib/result-settlement";
 const LEDGER="myteck-football-ticket-ledger-v1";
@@ -34,7 +34,7 @@ export default function ResultsCenter(){
   const map=new Map<string,{ticketName:string;pick:TicketLedger["picks"][number];verdict:"won"|"lost"|"pending"}[]>();
   for(const ticket of [...ledger,...modelPredictions])for(const pick of ticket.picks){const list=map.get(pick.fixtureId)||[];list.push({ticketName:ticket.ticketName,pick,verdict:settlePick(pick,resultMap.get(pick.fixtureId))});map.set(pick.fixtureId,list);}
   return map;
- },[ledger,resultMap]);
+ },[ledger,modelPredictions,resultMap]);
  const counts=useMemo(()=>({all:payload?.results.length||0,predicted:(payload?.results||[]).filter(r=>predictionsByMatch.has(r.id)).length,won:[...predictionsByMatch.values()].filter(v=>v.length>0&&v.every(x=>x.verdict==="won")).length,lost:[...predictionsByMatch.values()].filter(v=>v.some(x=>x.verdict==="lost")).length}),[payload,predictionsByMatch]);
  const visible=(payload?.results||[]).filter(r=>{
   const picks=predictionsByMatch.get(r.id)||[];
