@@ -1,6 +1,6 @@
 import pandas as pd
 
-from scripts.train_football_models import build_pre_match_features
+from myteck_football.training import build_pre_match_features
 
 
 def test_features_use_only_matches_before_current_kickoff():
