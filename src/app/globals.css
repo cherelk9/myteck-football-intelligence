@@ -362,3 +362,37 @@ html,body{max-width:100%;overflow-x:clip}
 .space-intro{margin:8px 0 26px;padding:26px 0 22px;border-bottom:1px solid var(--line)}
 .space-intro h1{margin:8px 0;color:var(--ink);font:800 clamp(30px,4vw,42px)/1.1 Manrope,sans-serif;letter-spacing:-.05em}
 .space-intro p{max-width:680px;margin:8px 0 0;color:#687386;font-size:13px;line-height:1.7}
+
+/* Responsive page gutters: keep every internal space comfortably inside the viewport */
+.independent-space{width:100%;max-width:1280px;min-width:0;margin:0 auto;padding:24px clamp(18px,3.2vw,34px) 36px}
+.independent-space>.section{min-width:0}
+.independent-space .model-intro,.independent-space .bankroll-panel,.independent-space .ticket-card,.independent-space .stats-table-wrap{min-width:0;max-width:100%}
+.persistent-topbar{width:min(100%,1120px);padding-inline:clamp(14px,2.5vw,24px)}
+@media(max-width:700px){
+ .independent-space{padding:22px 18px calc(30px + env(safe-area-inset-bottom))}
+ .persistent-topbar{width:100%;padding-inline:14px}
+ .persistent-topbar .brand-wordmark{min-width:0}
+ .space-intro{margin:6px 0 22px;padding:18px 0 20px}
+ .space-intro h1{font-size:clamp(29px,8vw,36px);line-height:1.12}
+ .space-intro p{font-size:13px;line-height:1.65}
+ .independent-space .section{margin-top:25px}
+ .independent-space .section-heading{gap:10px;flex-wrap:wrap}
+ .independent-space .section-heading>div{min-width:0;flex:1 1 100%}
+ .independent-space .model-intro{align-items:flex-start;flex-wrap:wrap;padding:14px;border-radius:16px}
+ .independent-space .model-intro>div:nth-child(2){flex:1 1 calc(100% - 56px)}
+ .independent-space .model-state{margin-left:51px;white-space:normal}
+ .independent-space .bankroll-panel{padding:15px;border-radius:16px}
+ .independent-space .bankroll-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+ .independent-space .bankroll-controls label{min-width:0;width:100%}
+ .independent-space .bankroll-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .independent-space .bankroll-summary span:last-child{grid-column:1/-1}
+ .independent-space .ticket-grid{grid-template-columns:minmax(0,1fr)}
+ .independent-space .ticket-card{min-width:0}
+ .independent-space .prediction-row{min-width:0}
+}
+@media(max-width:380px){
+ .independent-space{padding-inline:15px}
+ .persistent-topbar{padding-inline:11px;gap:8px}
+ .independent-space .bankroll-panel{padding:12px}
+ .independent-space .bankroll-summary{grid-template-columns:1fr 1fr}
+}
