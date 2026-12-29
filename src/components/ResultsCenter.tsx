@@ -84,7 +84,7 @@ export default function ResultsCenter(){
        {status!=="none"&&<span className={"result-status-dot "+status} aria-label={status==="won"?"Pronostic réussi":status==="lost"?"Pronostic manqué":"En attente"}>{status==="won"?<Check size={14}/>:status==="lost"?<X size={14}/>:<Clock3 size={13}/>}</span>}
       </button>
       {isOpen&&<div className="result-match-details">
-       {picks.length?<div className="result-pick-list"><b>Événements pronostiqués</b>{picks.map((entry,i)=><div className={"result-pick-line "+entry.verdict} key={entry.ticketName+"-"+i}><span>{entry.pick.selection}</span><small>{entry.ticketName} · {entry.pick.probability.toFixed(1)} %</small><strong>{verdictLabel(entry.verdict)}</strong></div>)}</div>:<p className="result-no-prediction">Aucun pronostic de ce match n’a été archivé sur cet appareil. Le score est affiché à titre de résultat, sans attribuer de réussite ou d'échec au modèle.</p>}
+       {picks.length?<div className="result-pick-list"><b>Événements pronostiqués</b>{picks.map((entry,i)=><div className={"result-pick-line "+entry.verdict} key={entry.ticketName+"-"+i}><span>{entry.pick.selection}</span><small>{entry.ticketName} · {entry.pick.probability.toFixed(1)} %</small><strong>{verdictLabel(entry.verdict)}</strong></div>)}</div>:<p className="result-no-prediction">Aucun pronostic de ce match n’a été archivé sur cet appareil. Le score est affiché à titre de résultat, sans attribuer de réussite ou d’échec au modèle.</p>}
        <div className="result-stats-grid">{stats.map(([label,h,a])=><div key={label}><small>{label}</small><b>{h===null||a===null?"Non disponible":h+" – "+a}</b></div>)}</div>
       </div>}
      </article>;
