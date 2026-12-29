@@ -84,7 +84,7 @@ export default function ResultsCenter(){
        {status!=="none"&&<span className={"result-status-dot "+status} aria-label={status==="won"?"Pronostic réussi":status==="lost"?"Pronostic manqué":"En attente"}>{status==="won"?<Check size={14}/>:status==="lost"?<X size={14}/>:<Clock3 size={13}/>}</span>}
       </button>
       {isOpen&&<div className="result-match-details">
-       {picks.length?<div className="result-pick-list"><b>Événements pronostiqués</b>{picks.map((entry,i)=><div className={"result-pick-line "+entry.verdict} key={entry.ticketName+"-"+i}><span>{entry.pick.selection}</span><small>{entry.ticketName} · {entry.pick.probability.toFixed(1)} %</small><strong>{verdictLabel(entry.verdict)}</strong></div>)}</div>:<p className="result-no-prediction">Aucun pronostic de ce match n'a été archivé sur cet appareil. Le score est affiché à titre de résultat, sans attribuer de réussite ou d'échec au modèle.</p>}
+       {picks.length?<div className="result-pick-list"><b>Événements pronostiqués</b>{picks.map((entry,i)=><div className={"result-pick-line "+entry.verdict} key={entry.ticketName+"-"+i}><span>{entry.pick.selection}</span><small>{entry.ticketName} · {entry.pick.probability.toFixed(1)} %</small><strong>{verdictLabel(entry.verdict)}</strong></div>)}</div>:<p className="result-no-prediction">Aucun pronostic de ce match n’a été archivé sur cet appareil. Le score est affiché à titre de résultat, sans attribuer de réussite ou d'échec au modèle.</p>}
        <div className="result-stats-grid">{stats.map(([label,h,a])=><div key={label}><small>{label}</small><b>{h===null||a===null?"Non disponible":h+" – "+a}</b></div>)}</div>
       </div>}
      </article>;
@@ -92,7 +92,7 @@ export default function ResultsCenter(){
     {!busy&&!visible.length&&<div className="results-empty"><Activity size={20}/><b>Aucun résultat dans ce filtre</b><p>Essaie un autre filtre ou actualise les données.</p></div>}
     {busy&&!payload&&<div className="results-empty"><RefreshCw size={20} className="spin"/><b>Chargement des résultats</b></div>}
    </div>
-   <p className="results-source-note"><ShieldCheck size={13}/> Source : open-matchday · Les statistiques absentes ne sont pas remplacées par des zéros. L'historique des tickets est conservé localement sur cet appareil.</p>
+   <p className="results-source-note"><ShieldCheck size={13}/> Source : open-matchday · Les statistiques absentes ne sont pas remplacées par des zéros. L’historique des tickets est conservé localement sur cet appareil.</p>
   </section>
  </div>;
 }
