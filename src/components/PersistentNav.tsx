@@ -6,17 +6,17 @@ import { usePathname } from "next/navigation";
 import { Activity, BarChart3, Bell, BrainCircuit, CircleDot, Gauge, Menu, X, ChartNoAxesCombined } from "lucide-react";
 
 const items = [
-  { id: "overview", href: "/#overview", label: "Vue générale", icon: Gauge },
-  { id: "statistics", href: "/#statistics", label: "Statistiques", icon: BarChart3 },
-  { id: "predictions", href: "/#predictions", label: "Pronostics IA", icon: BrainCircuit },
-  { id: "events", href: "/#events", label: "Événements", icon: CircleDot },
+  { id: "overview", href: "/", label: "Vue générale", icon: Gauge },
+  { id: "statistics", href: "/statistiques", label: "Statistiques", icon: BarChart3 },
+  { id: "predictions", href: "/pronostics", label: "Pronostics IA", icon: BrainCircuit },
+  { id: "events", href: "/evenements", label: "Événements", icon: CircleDot },
   { id: "laboratory", href: "/laboratoire", label: "Laboratoire ML", icon: ChartNoAxesCombined },
 ];
 
 export default function PersistentNav({ active = "" }: { active?: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const current = active || (pathname === "/evenements" ? "events" : pathname === "/match" ? "match" : pathname === "/laboratoire" ? "laboratory" : "");
+  const current = active || (pathname === "/evenements" ? "events" : pathname === "/statistiques" ? "statistics" : pathname === "/pronostics" ? "predictions" : pathname === "/match" ? "match" : pathname === "/laboratoire" ? "laboratory" : "overview");
   return <>
     <header className="topbar persistent-topbar">
       <button className="menu-toggle" aria-label="Ouvrir le menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={19}/></button>
