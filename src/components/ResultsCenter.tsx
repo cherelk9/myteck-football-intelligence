@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
-import {Check,Clock3,RefreshCw,X,Target,Activity,ShieldCheck} from "lucide-react";
+import {Check,Clock3,RefreshCw,X,Target,Activity,ShieldCheck,Search,Sparkles} from "lucide-react";
 import {settlePick,settleTicket} from "@/lib/result-settlement";
 import type {MatchResult,TicketLedger} from "@/lib/result-settlement";
 const LEDGER="myteck-football-ticket-ledger-v1";
@@ -8,13 +8,17 @@ const MODEL_LEDGER="myteck-football-match-predictions-v1";
 type Payload={ok:boolean;generatedAt:string;completedMatches:number;results:MatchResult[];provider:string};
 const dateLabel=(value:string)=>new Date(value+"T12:00:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"});
 const verdictLabel=(v:"won"|"lost"|"pending")=>v==="won"?"Réussi":v==="lost"?"Manqué":"En attente";
-export default function ResultsCenter(){
+
+const normalizeSearch=(value:string)=>value.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function editDistance(a:string,b:string){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old;}}return row[b.length];}
+function matchScore(query:string,result:MatchResult){const q=normalizeSearch(query);if(!q)return 1;const names=normalizeSearch(result.home+" "+result.away+" "+result.league);if(names.includes(q))return 1;const tokens=q.split(" ").filter(Boolean);const candidates=names.split(" ");return tokens.reduce((sum,token)=>sum+Math.max(...candidates.map(word=>Math.max(word.includes(token)||token.includes(word)?0.92:0,1-editDistance(token,word)/Math.max(token.length,word.length,1)))),0)/Math.max(tokens.length,1);}
+\nexport default function ResultsCenter(){
  const [payload,setPayload]=useState<Payload|null>(null);
  const [ledger,setLedger]=useState<TicketLedger[]>([]);
  const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState("");
- const [filter,setFilter]=useState<"all"|"predicted"|"won"|"lost">("all");
+ const [filter,setFilter]=useState<"all"|"predicted"|"won"|"lost">("all");\n const [search,setSearch]=useState("");
  const [expanded,setExpanded]=useState<string>("");
  async function load(){
   setBusy(true);
@@ -37,13 +41,15 @@ export default function ResultsCenter(){
   return map;
  },[ledger,modelPredictions,resultMap]);
  const counts=useMemo(()=>({all:payload?.results.length||0,predicted:(payload?.results||[]).filter(r=>predictionsByMatch.has(r.id)).length,won:[...predictionsByMatch.values()].filter(v=>v.length>0&&v.every(x=>x.verdict==="won")).length,lost:[...predictionsByMatch.values()].filter(v=>v.some(x=>x.verdict==="lost")).length}),[payload,predictionsByMatch]);
- const visible=(payload?.results||[]).filter(r=>{
-  const picks=predictionsByMatch.get(r.id)||[];
-  if(filter==="predicted")return picks.length>0;
-  if(filter==="won")return picks.length>0&&picks.every(x=>x.verdict==="won");
-  if(filter==="lost")return picks.some(x=>x.verdict==="lost");
-  return true;
- }).slice().reverse();
+ const ranked=(payload?.results||[]).map(result=>({result,score:matchScore(search,result)})).filter(({result,score})=>{
+  const picks=predictionsByMatch.get(result.id)||[];
+  if(filter==="predicted"&&picks.length===0)return false;
+  if(filter==="won"&&!(picks.length>0&&picks.every(x=>x.verdict==="won")))return false;
+  if(filter==="lost"&&!picks.some(x=>x.verdict==="lost"))return false;
+  return !search||score>=0.34;
+ }).sort((a,b)=>search?b.score-a.score:(b.result.date+b.result.id).localeCompare(a.result.date+a.result.id));
+ const visible=ranked.map(x=>x.result);
+ const suggestions=search?ranked.slice(0,4):[];
  return <div className="results-center">
   <section className="results-overview">
    <div className="results-overview-copy"><span className="eyebrow">SUIVI DES RENCONTRES & VALIDATION</span><h2>Résultats des matchs</h2><p>Les scores issus des résultats historiques sont rapprochés des tickets enregistrés sur cet appareil. Une sélection non vérifiable reste en attente.</p></div>
@@ -66,6 +72,8 @@ export default function ResultsCenter(){
   </section>
   <section className="results-match-section">
    <div className="results-section-heading"><div><span className="eyebrow">ARCHIVE DES RENCONTRES</span><h3>Tous les résultats disponibles</h3></div><span>{visible.length} affichés</span></div>
+   <label className="results-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Rechercher un club ou un match, même avec une faute…" aria-label="Rechercher un club ou un match"/>{search&&<button type="button" onClick={()=>setSearch("")} aria-label="Effacer la recherche"><X size={15}/></button>}</label>
+   {search&&<div className="results-suggestions"><span><Sparkles size={13}/> Suggestions les plus proches</span>{suggestions.length?suggestions.map(({result,score})=><button type="button" key={result.id} onClick={()=>{setSearch(result.home+" "+result.away);setExpanded(result.id);}}><b>{result.home} – {result.away}</b><small>{result.league} · {Math.round(score*100)} % de correspondance</small></button>):<small>Aucun match proche trouvé. Essaie un nom plus court.</small>}</div>}
    <div className="results-filters">
     <button className={filter==="all"?"active":""} onClick={()=>setFilter("all")}>Tous ({counts.all})</button>
     <button className={filter==="predicted"?"active":""} onClick={()=>setFilter("predicted")}>Pronostiqués ({counts.predicted})</button>
