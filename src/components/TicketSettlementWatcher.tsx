@@ -19,7 +19,7 @@ export default function TicketSettlementWatcher(){
     if(!response.ok)return;
     const payload=await response.json() as Payload;
     if(!payload.ok||!alive)return;
-    const resultMap=new Map(payload.results.map(result=>[result.id,result]));
+    const resultMap=new Map<string,MatchResult>(payload.results.map(result=>[result.id,result] as const));
     const celebrated=new Set<string>(JSON.parse(localStorage.getItem(CELEBRATED)||"[]"));
     const newlyWon=ledger.filter(ticket=>settleTicket(ticket,resultMap)==="won"&&!celebrated.has(ticket.id));
     if(!newlyWon.length)return;
