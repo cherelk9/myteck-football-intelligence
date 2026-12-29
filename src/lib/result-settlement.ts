@@ -1,7 +1,7 @@
 export type ResultStats={homeCorners:number|null;awayCorners:number|null;homeShots:number|null;awayShots:number|null;homeShotsOnTarget:number|null;awayShotsOnTarget:number|null;homeYellow:number|null;awayYellow:number|null;homeRed:number|null;awayRed:number|null;homeFouls:number|null;awayFouls:number|null;homeOffsides:number|null;awayOffsides:number|null};
 export type MatchResult={id:string;date:string;home:string;away:string;homeGoals:number;awayGoals:number;league:string;stats:ResultStats};
 export type LedgerPick={fixtureId:string;match:string;league:string;selection:string;probability:number;date:string};
-export type TicketLedger={id:string;ticketId:string;ticketName:string;generatedAt:string;picks:LedgerPick[]};
+export type TicketLedger={id:string;ticketId:string;ticketName:string;generatedAt:string;features?:Record<string,unknown>;picks:LedgerPick[]};
 export type PickVerdict="won"|"lost"|"pending";
 export function settlePick(pick:LedgerPick,result?:MatchResult):PickVerdict{
  if(!result)return "pending";
