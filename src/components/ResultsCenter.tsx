@@ -4,7 +4,9 @@ import {Check,Clock3,RefreshCw,X,Target,Activity,ShieldCheck,Search,Sparkles} fr
 import {settlePick,settleTicket} from "@/lib/result-settlement";
 import type {MatchResult,TicketLedger} from "@/lib/result-settlement";
 const LEDGER="myteck-football-ticket-ledger-v1";
-const MODEL_LEDGER="myteck-football-match-predictions-v1";\nconst FEEDBACK_LEDGER="myteck-football-model-feedback-v1";\ntype FeedbackExample={fixtureId:string;match:string;league:string;features?:Record<string,unknown>;predicted:"1"|"N"|"2";actual:"1"|"N"|"2";correct:boolean;homeGoals:number;awayGoals:number;observedAt:string};
+const MODEL_LEDGER="myteck-football-match-predictions-v1";
+const FEEDBACK_LEDGER="myteck-football-model-feedback-v1";
+type FeedbackExample={fixtureId:string;match:string;league:string;features?:Record<string,unknown>;predicted:"1"|"N"|"2";actual:"1"|"N"|"2";correct:boolean;homeGoals:number;awayGoals:number;observedAt:string};
 type Payload={ok:boolean;generatedAt:string;completedMatches:number;results:MatchResult[];provider:string};
 const dateLabel=(value:string)=>new Date(value+"T12:00:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"});
 const verdictLabel=(v:"won"|"lost"|"pending")=>v==="won"?"Réussi":v==="lost"?"Manqué":"En attente";
@@ -12,13 +14,16 @@ const verdictLabel=(v:"won"|"lost"|"pending")=>v==="won"?"Réussi":v==="lost"?"M
 const normalizeSearch=(value:string)=>value.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 function editDistance(a:string,b:string){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old;}}return row[b.length];}
 function matchScore(query:string,result:MatchResult){const q=normalizeSearch(query);if(!q)return 1;const names=normalizeSearch(result.home+" "+result.away+" "+result.league);if(names.includes(q))return 1;const tokens=q.split(" ").filter(Boolean);const candidates=names.split(" ");return tokens.reduce((sum,token)=>sum+Math.max(...candidates.map(word=>Math.max(word.includes(token)||token.includes(word)?0.92:0,1-editDistance(token,word)/Math.max(token.length,word.length,1)))),0)/Math.max(tokens.length,1);}
-\nexport default function ResultsCenter(){
+
+export default function ResultsCenter(){
  const [payload,setPayload]=useState<Payload|null>(null);
  const [ledger,setLedger]=useState<TicketLedger[]>([]);
- const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);\n const [feedback,setFeedback]=useState<FeedbackExample[]>([]);
+ const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);
+ const [feedback,setFeedback]=useState<FeedbackExample[]>([]);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState("");
- const [filter,setFilter]=useState<"all"|"predicted"|"won"|"lost">("all");\n const [search,setSearch]=useState("");
+ const [filter,setFilter]=useState<"all"|"predicted"|"won"|"lost">("all");
+ const [search,setSearch]=useState("");
  const [expanded,setExpanded]=useState<string>("");
  async function load(){
   setBusy(true);
