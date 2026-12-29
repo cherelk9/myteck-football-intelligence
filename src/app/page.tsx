@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import IntelligenceDashboard from "@/components/IntelligenceDashboard";
 import MatchFeed from "@/components/MatchFeed";
+import "./notifications.css";
 import { Activity, ArrowUpRight, BarChart3, Bell, BrainCircuit, Check, ChevronRight, CircleDot, Database, Flag, Goal, Menu, ShieldCheck, Sparkles, Target, Waves, X, Trash2, Gauge, ChartNoAxesCombined } from "lucide-react";
 
 type NoticeKind = "goal" | "live" | "analysis" | "prediction" | "result" | "system";
@@ -100,6 +101,12 @@ export default function Home() {
     window.addEventListener("myteck:notification", onAppNotice);
     return () => window.removeEventListener("myteck:notification", onAppNotice);
   }, [soundEnabled]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timeout = window.setTimeout(() => setToast(null), 10_000);
+    return () => window.clearTimeout(timeout);
+  }, [toast?.id]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -222,7 +229,7 @@ export default function Home() {
         <div className="notification-footer-note"><ShieldCheck size={13}/> Notifications enregistrées sur cet appareil · {pushState}</div>
       </section>}
 
-      {toast && <aside className="live-notification-toast sport-toast" role="status" aria-live="polite">
+      {toast && <aside key={toast.id} className="live-notification-toast sport-toast" role="status" aria-live="polite">
         <span className="live-notification-icon">{iconFor(toast.kind)}</span><span className="live-notification-copy"><b>{toast.title}</b><small>{toast.message}</small></span><button className="live-notification-close" onClick={() => setToast(null)} aria-label="Fermer"><X size={17}/></button>
       </aside>}
 
