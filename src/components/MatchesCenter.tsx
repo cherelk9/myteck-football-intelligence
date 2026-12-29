@@ -95,7 +95,8 @@ function MatchRow({ fixture, live = false }: { fixture: Fixture; live?: boolean 
 export default function MatchesCenter() {
   const [feed, setFeed] = useState<Feed | null>(null);
   const [tab, setTab] = useState<"live" | "upcoming">("upcoming");
-  const [league, setLeague] = useState("Toutes");
+  const [country, setCountry] = useState("Tous");
+  const [league, setLeague] = useState("Tous");
   const [search, setSearch] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -125,13 +126,15 @@ export default function MatchesCenter() {
   const upcoming = useMemo(() => (feed?.fixtures || [])
     .filter((fixture) => Date.parse(fixture.kickoff) >= Date.now() - 5 * 60_000)
     .sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff)), [feed]);
-  const competitions = useMemo(() => ["Toutes", ...Array.from(new Set([...live, ...upcoming].map((fixture) => fixture.league))).sort()], [live, upcoming]);
+  const countries = useMemo(() => ["Tous", ...Array.from(new Set([...live, ...upcoming].map((fixture) => fixture.country).filter(Boolean))).sort((a, b) => a.localeCompare(b, "fr"))], [live, upcoming]);
+  const competitions = useMemo(() => ["Tous", ...Array.from(new Set([...live, ...upcoming].filter((fixture) => country === "Tous" || fixture.country === country).map((fixture) => fixture.league))).sort((a, b) => a.localeCompare(b, "fr"))], [live, upcoming, country]);
   const current = tab === "live" ? live : upcoming;
   const filtered = current.filter((fixture) => {
-    const matchesLeague = league === "Toutes" || fixture.league === league;
+    const matchesCountry = country === "Tous" || fixture.country === country;
+    const matchesLeague = league === "Tous" || fixture.league === league;
     const needle = search.trim().toLowerCase();
     const matchesSearch = !needle || [fixture.home.name, fixture.away.name, fixture.league, fixture.country].join(" ").toLowerCase().includes(needle);
-    return matchesLeague && matchesSearch;
+    return matchesCountry && matchesLeague && matchesSearch;
   });
   const featured = upcoming.filter(isFeatured).sort((a, b) => importance(b) - importance(a) || Date.parse(a.kickoff) - Date.parse(b.kickoff)).slice(0, 6);
 
