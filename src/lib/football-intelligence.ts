@@ -255,14 +255,15 @@ const picks=(type:string)=>{
  const candidates=fixtures.flatMap(f=>{
   if(!f.prediction.available||f.prediction.homeWin===null||f.prediction.draw===null||f.prediction.awayWin===null||f.prediction.over25===null||f.prediction.btts===null)return [];
   const p=f.prediction,o=f.odds;
+  const homeWin=p.homeWin as number,draw=p.draw as number,awayWin=p.awayWin as number,over25=p.over25 as number,btts=p.btts as number;
   const prices=(market:string,selection:string,line:number|null)=>f.odds.bookmakerPrices.filter(x=>x.market===market&&x.scope==="full_time"&&x.selection===selection&&x.line===line);
   const choices=type==="draw"
-   ?[{label:"N",v:p.draw,odd:o.draw,bookmaker:o.drawBookmaker,prices:prices("home_draw_away","draw",null)}]
+   ?[{label:"N",v:draw,odd:o.draw,bookmaker:o.drawBookmaker,prices:prices("home_draw_away","draw",null)}]
    :type==="goals"
-   ?[{label:"+2,5 buts",v:p.over25,odd:o.over25,bookmaker:o.over25Bookmaker,prices:prices("over_under","over",2.5)}]
+   ?[{label:"+2,5 buts",v:over25,odd:o.over25,bookmaker:o.over25Bookmaker,prices:prices("over_under","over",2.5)}]
    :type==="mixed"
-   ?[{label:"1",v:p.homeWin,odd:o.home,bookmaker:o.homeBookmaker,prices:prices("home_draw_away","home",null)},{label:"N",v:p.draw,odd:o.draw,bookmaker:o.drawBookmaker,prices:prices("home_draw_away","draw",null)},{label:"2",v:p.awayWin,odd:o.away,bookmaker:o.awayBookmaker,prices:prices("home_draw_away","away",null)},{label:"+2,5 buts",v:p.over25,odd:o.over25,bookmaker:o.over25Bookmaker,prices:prices("over_under","over",2.5)},{label:"BTTS",v:p.btts,odd:o.btts,bookmaker:o.bttsBookmaker,prices:prices("both_teams_to_score","yes",null)}]
-   :[{label:"1",v:p.homeWin,odd:o.home,bookmaker:o.homeBookmaker,prices:prices("home_draw_away","home",null)},{label:"N",v:p.draw,odd:o.draw,bookmaker:o.drawBookmaker,prices:prices("home_draw_away","draw",null)},{label:"2",v:p.awayWin,odd:o.away,bookmaker:o.awayBookmaker,prices:prices("home_draw_away","away",null)}];
+   ?[{label:"1",v:homeWin,odd:o.home,bookmaker:o.homeBookmaker,prices:prices("home_draw_away","home",null)},{label:"N",v:draw,odd:o.draw,bookmaker:o.drawBookmaker,prices:prices("home_draw_away","draw",null)},{label:"2",v:awayWin,odd:o.away,bookmaker:o.awayBookmaker,prices:prices("home_draw_away","away",null)},{label:"+2,5 buts",v:over25,odd:o.over25,bookmaker:o.over25Bookmaker,prices:prices("over_under","over",2.5)},{label:"BTTS",v:btts,odd:o.btts,bookmaker:o.bttsBookmaker,prices:prices("both_teams_to_score","yes",null)}]
+   :[{label:"1",v:homeWin,odd:o.home,bookmaker:o.homeBookmaker,prices:prices("home_draw_away","home",null)},{label:"N",v:draw,odd:o.draw,bookmaker:o.drawBookmaker,prices:prices("home_draw_away","draw",null)},{label:"2",v:awayWin,odd:o.away,bookmaker:o.awayBookmaker,prices:prices("home_draw_away","away",null)}];
   const best=choices.sort((a,b)=>b.v-a.v)[0];
   let marketProbability:number|null=null;
   if(["1","N","2"].includes(best.label)){
