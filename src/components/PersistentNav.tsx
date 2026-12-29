@@ -3,26 +3,29 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, BarChart3, Bell, BrainCircuit, CircleDot, Gauge, Menu, X, ChartNoAxesCombined } from "lucide-react";
+import { Activity, BarChart3, Bell, BrainCircuit, CircleDot, Gauge, Menu, X, ChartNoAxesCombined, Trophy } from "lucide-react";
+import TicketSettlementWatcher from "@/components/TicketSettlementWatcher";
 
 const items = [
   { id: "overview", href: "/", label: "Vue générale", icon: Gauge },
   { id: "statistics", href: "/statistiques", label: "Statistiques", icon: BarChart3 },
   { id: "predictions", href: "/pronostics", label: "Pronostics IA", icon: BrainCircuit },
   { id: "events", href: "/evenements", label: "Événements", icon: CircleDot },
+  { id: "results", href: "/resultats", label: "Résultats", icon: Trophy },
   { id: "laboratory", href: "/laboratoire", label: "Laboratoire ML", icon: ChartNoAxesCombined },
 ];
 
 export default function PersistentNav({ active = "" }: { active?: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const current = active || (pathname === "/evenements" ? "events" : pathname === "/statistiques" ? "statistics" : pathname === "/pronostics" ? "predictions" : pathname === "/match" ? "match" : pathname === "/laboratoire" ? "laboratory" : "overview");
+  const current = active || (pathname === "/evenements" ? "events" : pathname === "/statistiques" ? "statistics" : pathname === "/pronostics" ? "predictions" : pathname === "/resultats" ? "results" : pathname === "/match" ? "match" : pathname === "/laboratoire" ? "laboratory" : "overview");
   return <>
+    <TicketSettlementWatcher/>
     <header className="topbar persistent-topbar">
       <button className="menu-toggle" aria-label="Ouvrir le menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={19}/></button>
       <Link className="brand" href="/#overview"><span className="brand-logo"><Activity size={20}/></span><span className="brand-wordmark"><strong>MYTECK</strong><b>FOOTBALL</b><small>INTELLIGENCE</small></span></Link>
       <nav className="top-nav" aria-label="Navigation principale">
-        {items.slice(0,4).map(item => <Link key={item.href} href={item.href} aria-current={current === item.id ? "page" : undefined}>{item.label}</Link>)}
+        {items.slice(0,5).map(item => <Link key={item.href} href={item.href} aria-current={current === item.id ? "page" : undefined}>{item.label}</Link>)}
       </nav>
       <div className="topbar-tools">
         <span className="profile-presence" title="Interface disponible"><i/></span>
