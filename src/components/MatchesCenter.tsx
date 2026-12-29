@@ -131,7 +131,7 @@ export default function MatchesCenter() {
   const countries = useMemo(() => ["Tous", ...Array.from(new Set([...live, ...upcoming].map((fixture) => fixture.country).filter(Boolean))).sort((a, b) => a.localeCompare(b, "fr"))], [live, upcoming]);
   const competitions = useMemo(() => ["Tous", ...Array.from(new Set([...live, ...upcoming].filter((fixture) => country === "Tous" || fixture.country === country).map((fixture) => fixture.league))).sort((a, b) => a.localeCompare(b, "fr"))], [live, upcoming, country]);
   const current = tab === "live" ? live : upcoming;
-  const levelOf = (name: string) => /U\\s?21|under.?21|development|premier league 2/i.test(name) ? "U21" : /U\\s?20|under.?20/i.test(name) ? "U20" : /U\\s?19|under.?19/i.test(name) ? "U19" : "Professionnels";
+  const levelOf = (name: string) => /U\s?21|under.?21|development|premier league 2/i.test(name) ? "U21" : /U\s?20|under.?20/i.test(name) ? "U20" : /U\s?19|under.?19/i.test(name) ? "U19" : "Professionnels";
   const filtered = current.filter((fixture) => {
     const matchesCountry = country === "Tous" || fixture.country === country;
     const matchesLeague = league === "Tous" || fixture.league === league;
