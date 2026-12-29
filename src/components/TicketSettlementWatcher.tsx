@@ -36,7 +36,8 @@ export default function TicketSettlementWatcher(){
    }catch{/* Keep the app usable if local history or results are unavailable. */}
   }
   void check();
-  return()=>{alive=false;};
+  const timer=window.setInterval(()=>void check(),15*60*1000);
+  return()=>{alive=false;window.clearInterval(timer);};
  },[]);
  useEffect(()=>{if(!open)return;const timer=window.setTimeout(()=>setOpen(false),8500);return()=>window.clearTimeout(timer);},[open]);
  if(!open||!winners.length)return null;
