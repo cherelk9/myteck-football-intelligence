@@ -9,7 +9,7 @@ export function settlePick(pick:LedgerPick,result?:MatchResult):PickVerdict{
  if(["1","domicile","victoire domicile"].includes(s))return result.homeGoals>result.awayGoals?"won":"lost";
  if(["n","x","nul","match nul"].includes(s))return result.homeGoals===result.awayGoals?"won":"lost";
  if(["2","extérieur","exterieur","victoire extérieur","victoire exterieur"].includes(s))return result.awayGoals>result.homeGoals?"won":"lost";
- if(/btts|les deux équipes marquent|les deux equipes marquent/.test(s))return result.homeGoals>0&&result.awayGoals>0?"won":"lost";
+ if(/pas btts|no btts|moins de 2 équipes|moins de 2 equipes/.test(s))return result.homeGoals===0||result.awayGoals===0?"won":"lost";\n if(/btts|les deux équipes marquent|les deux equipes marquent/.test(s))return result.homeGoals>0&&result.awayGoals>0?"won":"lost";
  const goals=s.match(/(?:over|plus de|\+)\s*(\d+(?:\.\d+)?)\s*(?:but|goal)/);
  if(goals){const line=Number(goals[1]);return result.homeGoals+result.awayGoals>line?"won":"lost";}
  const corners=s.match(/(?:over|plus de|\+)\s*(\d+(?:\.\d+)?)\s*(?:corner)/);
