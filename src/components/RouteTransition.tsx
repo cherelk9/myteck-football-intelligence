@@ -28,7 +28,15 @@ export default function RouteTransition() {
 
   if (phase === "hidden") return null;
 
-  const isLab = pathname.startsWith("/laboratoire");
+  const routeLabels: Record<string, { eyebrow: string; title: string; detail: string }> = {
+    "/": { eyebrow: "TABLEAU DE BORD", title: "Vue générale", detail: "Préparation de votre accueil Myteck" },
+    "/statistiques": { eyebrow: "DONNÉES & INDICATEURS", title: "Statistiques", detail: "Préparation des indicateurs et des performances" },
+    "/pronostics": { eyebrow: "MODÈLES & PROBABILITÉS", title: "Pronostics IA", detail: "Préparation des analyses et des tickets" },
+    "/evenements": { eyebrow: "MARCHÉS & RENCONTRES", title: "Événements", detail: "Préparation des filtres et des rencontres" },
+    "/laboratoire": { eyebrow: "ESPACE DE SIMULATION", title: "Laboratoire ML", detail: "Préparation de votre espace de simulation" },
+    "/match": { eyebrow: "DOSSIER DE RENCONTRE", title: "Analyse du match", detail: "Préparation des données de la rencontre" },
+  };
+  const destination = routeLabels[pathname] ?? { eyebrow: "ESPACE MYTECK", title: "Ouverture de votre espace", detail: "Préparation de vos données football" };
 
   return (
     <div className={`route-transition route-transition--${phase}`} role="status" aria-live="polite" aria-label="Changement de page Myteck">
@@ -55,11 +63,12 @@ export default function RouteTransition() {
         </div>
 
         <div className="route-transition-copy">
-          <small>{isLab ? "ESPACE DE SIMULATION" : "ESPACE D’ANALYSE"}</small>
-          <strong>{isLab ? "Ouverture du laboratoire" : "Retour au tableau de bord"}</strong>
-          <span>Préparation de votre espace Myteck</span>
+          <small>{destination.eyebrow}</small>
+          <strong>{destination.title}</strong>
+          <span>{destination.detail}</span>
         </div>
 
+        <div className="route-transition-progress" aria-hidden="true"><span/></div>
         <div className="route-transition-stages" aria-hidden="true">
           <span><i/> MATCH</span><b/><span><i/> DONNÉES</span><b/><span><i/> ANALYSE</span>
         </div>
