@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from itertools import pairwise
 from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
@@ -169,7 +170,7 @@ def _expected_calibration_error(y_true: np.ndarray, probabilities: np.ndarray, b
     correct = (predicted == y_true).astype(float)
     edges = np.linspace(0.0, 1.0, bins + 1)
     error = 0.0
-    for lower, upper in zip(edges[:-1], edges[1:]):
+    for lower, upper in pairwise(edges):
         mask = (confidence >= lower) & (confidence < upper if upper < 1 else confidence <= upper)
         if mask.any():
             error += float(mask.mean()) * abs(float(correct[mask].mean()) - float(confidence[mask].mean()))
@@ -244,7 +245,7 @@ def train(output_dir: Path, minimum_rows: int = 20_000) -> dict[str, Any]:
         "status": "RESEARCH_ONLY_NOT_PROMOTED",
         "dataset": ATTRIBUTION,
         "license": DATA_LICENSE,
-        "rows": int(len(features)),
+        "rows": len(features),
         "train_rows": int(train_mask.sum()),
         "validation_rows": int(validation_mask.sum()),
         "test_rows": int(test_mask.sum()),
