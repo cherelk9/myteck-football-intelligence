@@ -357,3 +357,8 @@ html,body{max-width:100%;overflow-x:clip}
 .overview-space small{color:#7b8495;font-size:10px;line-height:1.5}
 .overview-space>svg{color:#9aa49d;flex:0 0 auto}
 @media(max-width:700px){.overview-spaces{grid-template-columns:1fr;gap:9px}.overview-space{padding:14px}.overview-space-icon{width:38px;height:38px;flex-basis:38px}}
+
+.independent-space{padding-top:24px}
+.space-intro{margin:8px 0 26px;padding:26px 0 22px;border-bottom:1px solid var(--line)}
+.space-intro h1{margin:8px 0;color:var(--ink);font:800 clamp(30px,4vw,42px)/1.1 Manrope,sans-serif;letter-spacing:-.05em}
+.space-intro p{max-width:680px;margin:8px 0 0;color:#687386;font-size:13px;line-height:1.7}
