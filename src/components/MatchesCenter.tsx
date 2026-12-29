@@ -30,7 +30,7 @@ type Feed = {
 
 const majorLeagues = [
   "Ligue des champions", "Premier League anglaise", "La Liga", "Serie A",
-  "Bundesliga", "Ligue 1", "Ligue Europa",
+  "Bundesliga", "Ligue 1 française", "Ligue Europa",
 ];
 const majorTeams = [
   "manchester city", "man city", "manchester united", "man utd", "liverpool",
