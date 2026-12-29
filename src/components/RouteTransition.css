@@ -32,3 +32,28 @@
 @keyframes routeBallMove{from{transform:translate(0,0)}to{transform:translate(92px,-17px)}}
 @media(max-width:420px){.route-transition-card{padding:20px 18px 17px}.route-transition-pitch{height:104px}.route-transition-copy strong{font-size:15px}.route-transition-stages{gap:6px;font-size:6px}}
 @media(prefers-reduced-motion:reduce){.route-transition,.route-transition-card,.route-pitch-ball{animation:none!important;transition:none!important}}
+
+/* Refined single Myteck route transition */
+.route-transition{padding:clamp(18px,5vw,30px);background:radial-gradient(ellipse at 50% 42%,rgba(215,236,222,.55),rgba(246,249,247,.88) 68%);backdrop-filter:blur(22px) saturate(1.16)}
+.route-transition-card{position:relative;overflow:hidden;width:min(410px,100%);padding:25px 25px 21px;border-color:rgba(220,235,225,.95);border-radius:25px;box-shadow:0 30px 90px rgba(22,55,37,.15),0 4px 14px rgba(22,55,37,.045)}
+.route-transition-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#176b52,#8fc3a4,#dcefe4);transform-origin:left;animation:routeTopLine .72s ease-out both}
+.route-transition-brand{gap:12px}
+.route-transition-logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#176b52,#258563);box-shadow:0 7px 18px rgba(23,107,82,.2)}
+.route-transition-pitch{height:132px;margin:24px 0 20px;border-radius:16px;background:linear-gradient(110deg,#eff7f1,#e1efe5 52%,#f0f7f1)}
+.route-transition-pitch:before{inset:10px}
+.route-pitch-circle{width:48px;height:48px;left:calc(50% - 24px);top:calc(50% - 24px)}
+.route-pitch-box{top:calc(50% - 27px);height:54px}
+.route-pitch-player{width:10px;height:10px}
+.route-pitch-ball{width:11px;height:11px;animation:routeBallMove 1.25s cubic-bezier(.35,.05,.25,1) infinite alternate}
+.route-pitch-trail{height:3px;border-radius:5px;border-top:0;background:linear-gradient(90deg,rgba(23,107,82,0),rgba(23,107,82,.5))}
+.route-transition-copy{gap:7px;min-height:76px}
+.route-transition-copy small{font-size:8px;letter-spacing:.18em}
+.route-transition-copy strong{font-size:19px;line-height:1.2}
+.route-transition-copy>span{font-size:11px}
+.route-transition-progress{height:3px;overflow:hidden;margin-top:17px;border-radius:99px;background:#e7efe9}
+.route-transition-progress span{display:block;width:36%;height:100%;border-radius:99px;background:linear-gradient(90deg,#176b52,#8fc3a4);animation:routeProgress .72s cubic-bezier(.3,.65,.3,1) forwards}
+.route-transition-stages{margin-top:13px;padding-top:12px}
+@keyframes routeTopLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes routeProgress{from{width:8%}to{width:100%}}
+@keyframes routeBallMove{from{transform:translate(0,0)}to{transform:translate(116px,-19px)}}
+@media(max-width:420px){.route-transition-card{padding:21px 18px 18px;border-radius:21px}.route-transition-pitch{height:116px}.route-transition-copy strong{font-size:17px}}
