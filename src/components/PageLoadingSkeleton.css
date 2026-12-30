@@ -14,3 +14,6 @@
 
 .results-center.is-loading > :not(.results-overview):not(.page-skeleton){display:none!important}
 .mc-page.is-loading > :not(.mc-heading):not(.mc-summary):not(.page-skeleton){display:none!important}
+
+.results-center.is-loading > :not(.results-overview):not(.page-skeleton){display:none!important}
+.mc-page.is-loading > :not(.mc-heading):not(.mc-summary):not(.page-skeleton){display:none!important}
