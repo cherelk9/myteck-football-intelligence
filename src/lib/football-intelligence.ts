@@ -202,8 +202,8 @@ const ODDS_FOLDERS=new Set<string>([
 "WAL_2_cymru-north",
 "WAL_3_cymru-south"
 ]);
-const BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data",SEASON="2627",TTL=10*60*1000;
-const host=globalThis as typeof globalThis&{__myteckIntel?:{until:number;data:unknown}};
+const BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data",SEASON="2627",TTL=30*60*1000;
+const host=globalThis as typeof globalThis&{__myteckIntel?:{until:number;data:unknown};__myteckIntelPromise?:Promise<unknown>};
 function split(line:string){const a:string[]=[];let v="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++;}else if(c==='"')q=!q;else if(c===","&&!q){a.push(v);v="";}else v+=c;}a.push(v);return a;}
 function csv(text:string):Row[]{const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(Boolean);if(lines.length<2)return[];const h=split(lines[0]);return lines.slice(1).map(line=>{const cells=split(line),r:Row={};h.forEach((key,i)=>r[key]=cells[i]??"");return r;});}
 const num=(v:string)=>{const n=Number(v);return Number.isFinite(n)?n:0;};
@@ -294,4 +294,25 @@ const picks=(type:string)=>{
 const makeTicket=(id:string,name:string,description:string,selected:CouponPick[])=>{const common=selected.length?selected[0].bookmakerPrices.map(x=>x.bookmaker).filter(book=>selected.every(p=>p.bookmakerPrices.some(x=>x.bookmaker===book))):[];const chosen=common.map(book=>({book,prices:selected.map(p=>p.bookmakerPrices.find(x=>x.bookmaker===book)!.odds)})).sort((a,b)=>b.prices.reduce((x,y)=>x*y,1)-a.prices.reduce((x,y)=>x*y,1))[0];const picks=chosen?selected.map((p,i)=>({...p,odds:chosen.prices[i],bookmaker:chosen.book})):selected;return{id,name,description,picks,totalOdds:chosen?Number(chosen.prices.reduce((v,x)=>v*x,1).toFixed(2)):null,bookmaker:chosen?.book||null};};const tickets=[makeTicket("featured","Grandes affiches","Matchs populaires et grands clubs · choix 1X2 selon les probabilités du modèle, sans exiger de cote bookmaker",picks("featured").slice(0,6)),makeTicket("prudent","Prudent · filtre renforcé","Probabilité modèle ≥64 %, consensus bookmaker ≥55 % et écart modèle-marché positif · 4 matchs maximum",picks("safe").filter(x=>x.priority>=18).slice(0,4)),makeTicket("balanced","Équilibré · valeur contrôlée","Sélections 1X2 avec probabilité modèle ≥58 % et signal de marché disponible",picks("balanced").filter(x=>x.priority>=18).slice(0,5)),makeTicket("draws","Match nul · exploratoire","Hypothèses de match nul à examiner séparément · non classées sûres",picks("draw").slice(0,4)),makeTicket("mixed","Mixte · exploratoire","Comparaison 1X2, buts et BTTS · marchés différents, risque accru",picks("mixed").slice(0,4)),makeTicket("goals","Buts · exploratoire","Marché plus de 2,5 buts selon Poisson · non calibré",picks("goals").slice(0,4))].filter(t=>t.picks.length>0);
 const results=matches.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(-900).map(m=>({id:m.id,date:m.date,home:m.home,away:m.away,homeGoals:m.homeGoals,awayGoals:m.awayGoals,league:SOURCES.find(s=>s.folder===m.id.split("|")[0])?.league||"",stats:{homeCorners:optionalNum(m.stats.home_corners),awayCorners:optionalNum(m.stats.away_corners),homeShots:optionalNum(m.stats.home_shots),awayShots:optionalNum(m.stats.away_shots),homeShotsOnTarget:optionalNum(m.stats.home_target),awayShotsOnTarget:optionalNum(m.stats.away_target),homeYellow:optionalNum(m.stats.home_yellow),awayYellow:optionalNum(m.stats.away_yellow),homeRed:optionalNum(m.stats.home_red),awayRed:optionalNum(m.stats.away_red),homeFouls:optionalNum(m.stats.home_fouls),awayFouls:optionalNum(m.stats.away_fouls),homeOffsides:optionalNum(m.stats.home_offsides),awayOffsides:optionalNum(m.stats.away_offsides)}}));
 return{generatedAt:now.toISOString(),provider:"open-matchday",sourceCount:successfulSources,sourceTotal:SOURCES.length,completedMatches:completed,teams:summary,fixtures,results,tickets,coverage:{teams:teams.size,competitions:successfulSources,completedMatches:completed,statRows},model:{name:"Elo + Poisson + statistiques de saison",status:"BASELINE_AUTOMATIQUE_NON_CERTIFIE",trainedCatBoost:false,validation:"Aucune validation walk-forward certifiée. Probabilités indicatives."}};}
-export async function getIntelligenceData(){const now=Date.now(),cached=host.__myteckIntel;if(cached&&cached.until>now)return {...cached.data as Awaited<ReturnType<typeof build>>,cached:true};const data=await build();host.__myteckIntel={until:now+TTL,data};return {...data,cached:false};}
+export async function getIntelligenceData(){
+ const now=Date.now();
+ const cached=host.__myteckIntel;
+ if(cached&&cached.until>now)return {...cached.data as Awaited<ReturnType<typeof build>>,cached:true};
+ if(host.__myteckIntelPromise)return await host.__myteckIntelPromise as Awaited<ReturnType<typeof build>> & {cached:boolean};
+
+ const task=(async()=>{
+   // Reuse a persisted snapshot after Render sleeps/restarts. If storage is
+   // unavailable or its budget is exhausted, continue from source data.
+   const {readFootballSnapshot}=await import("@/lib/supabase-storage");
+   const persisted=await readFootballSnapshot<Awaited<ReturnType<typeof build>>>("app:intelligence:v1");
+   if(persisted){
+     host.__myteckIntel={until:Date.now()+TTL,data:persisted};
+     return {...persisted,cached:true};
+   }
+   const data=await build();
+   host.__myteckIntel={until:Date.now()+TTL,data};
+   return {...data,cached:false};
+ })();
+ host.__myteckIntelPromise=task;
+ try{return await task;}finally{host.__myteckIntelPromise=undefined;}
+}
