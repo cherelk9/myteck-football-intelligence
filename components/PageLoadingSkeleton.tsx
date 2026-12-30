@@ -1,4 +1,5 @@
 "use client";
+import "./PageLoadingSkeleton.css";
 
 type Variant = "predictions" | "statistics" | "results" | "matches";
 
