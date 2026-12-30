@@ -21,7 +21,7 @@ export default function ResultsCenter(){
  const [ledger,setLedger]=useState<TicketLedger[]>([]);
  const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);
  const [feedback,setFeedback]=useState<FeedbackExample[]>([]);
- const [busy,setBusy]=useState(false);
+ const [busy,setBusy]=useState(true);
  const [error,setError]=useState("");
  const [filter,setFilter]=useState<"all"|"predicted"|"won"|"lost">("all");
  const [search,setSearch]=useState("");
