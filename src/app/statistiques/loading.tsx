@@ -1,0 +1,3 @@
+import PersistentNav from "@/components/PersistentNav";
+import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
+export default function Loading(){return <><PersistentNav active="statistics"/><main className="content independent-space"><section className="space-intro"><div className="eyebrow">DONNÉES & INDICATEURS</div><h1>Statistiques</h1><p>Préparation des tableaux, performances et indicateurs disponibles.</p></section><PageLoadingSkeleton variant="statistics"/></main></>;}
