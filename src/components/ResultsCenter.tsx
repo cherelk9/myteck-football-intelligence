@@ -1,4 +1,5 @@
 "use client";
+import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
 import {useEffect,useMemo,useState} from "react";
 import {Check,Clock3,RefreshCw,X,Target,Activity,ShieldCheck,Search,Sparkles} from "lucide-react";
 import {settlePick,settleTicket} from "@/lib/result-settlement";
@@ -20,7 +21,7 @@ export default function ResultsCenter(){
  const [ledger,setLedger]=useState<TicketLedger[]>([]);
  const [modelPredictions,setModelPredictions]=useState<TicketLedger[]>([]);
  const [feedback,setFeedback]=useState<FeedbackExample[]>([]);
- const [busy,setBusy]=useState(false);
+ const [busy,setBusy]=useState(true);
  const [error,setError]=useState("");
  const [filter,setFilter]=useState<"all"|"predicted"|"won"|"lost">("all");
  const [search,setSearch]=useState("");
@@ -56,7 +57,8 @@ export default function ResultsCenter(){
  }).sort((a,b)=>search?b.score-a.score:(b.result.date+b.result.id).localeCompare(a.result.date+a.result.id));
  const visible=ranked.map(x=>x.result);
  const suggestions=search?ranked.slice(0,4):[];
- return <div className="results-center">
+ return <div className={`results-center${!payload&&busy?" is-loading":""}`}>
+  {!payload&&busy&&<PageLoadingSkeleton variant="results"/>}
   <section className="results-overview">
    <div className="results-overview-copy"><span className="eyebrow">SUIVI DES RENCONTRES & VALIDATION</span><h2>Résultats des matchs</h2><p>Les scores issus des résultats historiques sont rapprochés des tickets enregistrés sur cet appareil. Une sélection non vérifiable reste en attente.</p></div>
    <button className="feed-refresh" onClick={()=>void load()} disabled={busy}><RefreshCw size={14} className={busy?"spin":""}/> Actualiser</button>
