@@ -1,0 +1,3 @@
+import PersistentNav from "@/components/PersistentNav";
+import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
+export default function Loading(){return <><PersistentNav active="events"/><main className="content independent-space"><section className="space-intro"><div className="eyebrow">MARCHÉS & RENCONTRES</div><h1>Événements</h1><p>Préparation des marchés, filtres et rencontres disponibles.</p></section><PageLoadingSkeleton variant="matches"/></main></>;}
