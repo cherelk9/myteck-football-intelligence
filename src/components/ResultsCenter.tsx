@@ -58,11 +58,11 @@ export default function ResultsCenter(){
  const visible=ranked.map(x=>x.result);
  const suggestions=search?ranked.slice(0,4):[];
  return <div className={`results-center${!payload&&busy?" is-loading":""}`}>
-  {!payload&&busy&&<PageLoadingSkeleton variant="results"/>}
   <section className="results-overview">
    <div className="results-overview-copy"><span className="eyebrow">SUIVI DES RENCONTRES & VALIDATION</span><h2>Résultats des matchs</h2><p>Les scores issus des résultats historiques sont rapprochés des tickets enregistrés sur cet appareil. Une sélection non vérifiable reste en attente.</p></div>
    <button className="feed-refresh" onClick={()=>void load()} disabled={busy}><RefreshCw size={14} className={busy?"spin":""}/> Actualiser</button>
   </section>
+  {!payload&&busy&&<PageLoadingSkeleton variant="results"/>}
   {error&&<div className="feed-warning">{error}</div>}
   <div className="results-metrics">
    <div><small>Matchs terminés</small><b>{payload?.completedMatches??"—"}</b></div>
