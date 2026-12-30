@@ -302,7 +302,7 @@ export async function getIntelligenceData(){
  // Reuse one persisted snapshot after Render sleeps/restarts. If storage is
  // unavailable or its budget is exhausted, continue from source data without
  // retry loops or extra database writes.
- const {readFootballSnapshot,writeFootballSnapshot}=await import("@/lib/supabase-storage");
+ const {readFootballSnapshot}=await import("@/lib/supabase-storage");
  const persisted=await readFootballSnapshot<Awaited<ReturnType<typeof build>>>("app:intelligence:v1");
  if(persisted){
    host.__myteckIntel={until:now+TTL,data:persisted};
@@ -311,6 +311,5 @@ export async function getIntelligenceData(){
 
  const data=await build();
  host.__myteckIntel={until:now+TTL,data};
- await writeFootballSnapshot("app:intelligence:v1",data,1800);
  return {...data,cached:false};
 }
