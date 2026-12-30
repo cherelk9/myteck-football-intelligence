@@ -202,7 +202,7 @@ const ODDS_FOLDERS=new Set<string>([
 "WAL_2_cymru-north",
 "WAL_3_cymru-south"
 ]);
-const BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data",SEASON="2627",TTL=10*60*1000;
+const BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data",SEASON="2627",TTL=30*60*1000;
 const host=globalThis as typeof globalThis&{__myteckIntel?:{until:number;data:unknown}};
 function split(line:string){const a:string[]=[];let v="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++;}else if(c==='"')q=!q;else if(c===","&&!q){a.push(v);v="";}else v+=c;}a.push(v);return a;}
 function csv(text:string):Row[]{const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(Boolean);if(lines.length<2)return[];const h=split(lines[0]);return lines.slice(1).map(line=>{const cells=split(line),r:Row={};h.forEach((key,i)=>r[key]=cells[i]??"");return r;});}
