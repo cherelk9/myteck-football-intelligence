@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Activity, CalendarDays, Clock3, RefreshCw, Search, Star, Trophy } from "lucide-react";
 import "./matches-center.css";
@@ -100,7 +101,7 @@ export default function MatchesCenter() {
   const [gender, setGender] = useState("Hommes");
   const [level, setLevel] = useState("Tous");
   const [search, setSearch] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
@@ -143,7 +144,7 @@ export default function MatchesCenter() {
   const featured = upcoming.filter(isFeatured).sort((a, b) => importance(b) - importance(a) || Date.parse(a.kickoff) - Date.parse(b.kickoff)).slice(0, 6);
 
   return (
-    <main className="mc-page">
+    <main className={`mc-page${!feed&&busy?" is-loading":""}`}>
       <section className="mc-heading">
         <div>
           <div className="eyebrow"><Activity size={14}/> CENTRE DES RENCONTRES</div>
@@ -152,6 +153,8 @@ export default function MatchesCenter() {
         </div>
         <button className="mc-refresh" onClick={() => void load()} disabled={busy}><RefreshCw size={15} className={busy ? "mc-spin" : ""}/> Actualiser</button>
       </section>
+
+      {!feed&&busy&&<PageLoadingSkeleton variant="matches"/>}
 
       <section className="mc-summary">
         <button className={tab === "live" ? "mc-tab active" : "mc-tab"} onClick={() => setTab("live")}>
