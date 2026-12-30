@@ -101,7 +101,7 @@ export default function MatchesCenter() {
   const [gender, setGender] = useState("Hommes");
   const [level, setLevel] = useState("Tous");
   const [search, setSearch] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
