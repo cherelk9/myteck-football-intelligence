@@ -1,0 +1,3 @@
+import PersistentNav from "@/components/PersistentNav";
+import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
+export default function Loading(){return <><PersistentNav active="predictions"/><main className="content independent-space"><section className="space-intro"><div className="eyebrow">MODÈLES & PROBABILITÉS</div><h1>Pronostics IA</h1><p>Préparation des tickets, probabilités et analyses match par match.</p></section><PageLoadingSkeleton variant="predictions"/></main></>;}
