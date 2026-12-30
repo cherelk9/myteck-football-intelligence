@@ -203,7 +203,7 @@ const ODDS_FOLDERS=new Set<string>([
 "WAL_3_cymru-south"
 ]);
 const BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data",SEASON="2627",TTL=30*60*1000;
-const host=globalThis as typeof globalThis&{__myteckIntel?:{until:number;data:unknown}};
+const host=globalThis as typeof globalThis&{__myteckIntel?:{until:number;data:unknown};__myteckIntelPromise?:Promise<unknown>};
 function split(line:string){const a:string[]=[];let v="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++;}else if(c==='"')q=!q;else if(c===","&&!q){a.push(v);v="";}else v+=c;}a.push(v);return a;}
 function csv(text:string):Row[]{const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(Boolean);if(lines.length<2)return[];const h=split(lines[0]);return lines.slice(1).map(line=>{const cells=split(line),r:Row={};h.forEach((key,i)=>r[key]=cells[i]??"");return r;});}
 const num=(v:string)=>{const n=Number(v);return Number.isFinite(n)?n:0;};
@@ -298,18 +298,21 @@ export async function getIntelligenceData(){
  const now=Date.now();
  const cached=host.__myteckIntel;
  if(cached&&cached.until>now)return {...cached.data as Awaited<ReturnType<typeof build>>,cached:true};
+ if(host.__myteckIntelPromise)return await host.__myteckIntelPromise as Awaited<ReturnType<typeof build>> & {cached:boolean};
 
- // Reuse one persisted snapshot after Render sleeps/restarts. If storage is
- // unavailable or its budget is exhausted, continue from source data without
- // retry loops or extra database writes.
- const {readFootballSnapshot}=await import("@/lib/supabase-storage");
- const persisted=await readFootballSnapshot<Awaited<ReturnType<typeof build>>>("app:intelligence:v1");
- if(persisted){
-   host.__myteckIntel={until:now+TTL,data:persisted};
-   return {...persisted,cached:true};
- }
-
- const data=await build();
- host.__myteckIntel={until:now+TTL,data};
- return {...data,cached:false};
+ const task=(async()=>{
+   // Reuse a persisted snapshot after Render sleeps/restarts. If storage is
+   // unavailable or its budget is exhausted, continue from source data.
+   const {readFootballSnapshot}=await import("@/lib/supabase-storage");
+   const persisted=await readFootballSnapshot<Awaited<ReturnType<typeof build>>>("app:intelligence:v1");
+   if(persisted){
+     host.__myteckIntel={until:Date.now()+TTL,data:persisted};
+     return {...persisted,cached:true};
+   }
+   const data=await build();
+   host.__myteckIntel={until:Date.now()+TTL,data};
+   return {...data,cached:false};
+ })();
+ host.__myteckIntelPromise=task;
+ try{return await task;}finally{host.__myteckIntelPromise=undefined;}
 }
