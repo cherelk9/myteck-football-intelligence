@@ -1,3 +1,0 @@
-import PersistentNav from "@/components/PersistentNav";
-import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
-export default function Loading(){return <><PersistentNav active="results"/><main className="content independent-space"><section className="space-intro"><div className="eyebrow">SCORES & VALIDATION</div><h1>Résultats</h1><p>Préparation des rencontres terminées et du bilan des tickets.</p></section><PageLoadingSkeleton variant="results"/></main></>;}
