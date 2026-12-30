@@ -154,8 +154,6 @@ export default function MatchesCenter() {
         <button className="mc-refresh" onClick={() => void load()} disabled={busy}><RefreshCw size={15} className={busy ? "mc-spin" : ""}/> Actualiser</button>
       </section>
 
-      {!feed&&busy&&<PageLoadingSkeleton variant="matches"/>}
-
       <section className="mc-summary">
         <button className={tab === "live" ? "mc-tab active" : "mc-tab"} onClick={() => setTab("live")}>
           <span className="mc-live-dot"/> Live <b>{live.length}</b>
@@ -165,6 +163,8 @@ export default function MatchesCenter() {
         </button>
         <span className="mc-sync">{feed?.successfulSources ?? "—"}/{feed?.totalSources ?? "—"} compétitions synchronisées</span>
       </section>
+
+      {!feed&&busy&&<PageLoadingSkeleton variant="matches"/>}
 
       {tab === "upcoming" && featured.length > 0 && (
         <section className="mc-featured">
