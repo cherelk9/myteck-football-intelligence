@@ -1,0 +1,3 @@
+import PersistentNav from "@/components/PersistentNav";
+import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
+export default function Loading(){return <><PersistentNav active="matches"/><main className="content independent-space"><section className="space-intro"><div className="eyebrow">CENTRE DES RENCONTRES</div><h1>Tous les matchs</h1><p>Préparation du calendrier, des rencontres en direct et à venir.</p></section><PageLoadingSkeleton variant="matches"/></main></>;}

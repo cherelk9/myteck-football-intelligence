@@ -1,5 +1,2 @@
-import IntelligenceLoading from "@/components/IntelligenceLoading";
-
-export default function Loading() {
-  return <main className="shell"><header className="topbar"><span className="brand"><span className="brand-logo">M</span><span>MYTECK <b>FOOTBALL</b></span></span></header><div className="content"><IntelligenceLoading/></div></main>;
-}
+import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
+export default function Loading(){return <main className="shell"><div className="content"><PageLoadingSkeleton variant="matches"/></div></main>;}

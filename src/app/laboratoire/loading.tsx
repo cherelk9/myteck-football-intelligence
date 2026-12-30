@@ -1,0 +1,3 @@
+import PersistentNav from "@/components/PersistentNav";
+import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
+export default function Loading(){return <><PersistentNav active="laboratory"/><main className="content independent-space"><section className="space-intro"><div className="eyebrow">ESPACE DE SIMULATION</div><h1>Laboratoire ML</h1><p>Préparation des indicateurs, jeux de données et validations de modèles.</p></section><PageLoadingSkeleton variant="statistics"/></main></>;}
